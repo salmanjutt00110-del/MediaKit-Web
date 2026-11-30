@@ -2,23 +2,23 @@ import { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'MediaKit — Free Video Downloader',
-    short_name: 'MediaKit',
+    name: 'MediaKit Gaming — Next-Gen Game Vault',
+    short_name: 'MediaKit Gaming',
     description:
-      'Download videos from YouTube, TikTok, Instagram, Facebook & Pinterest without watermark. Free, HD quality, no registration.',
+      'Discover, inspect, and download verified PC, Android, macOS, Linux, and indie games directly on MediaKit Gaming.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#0a0a0a',
-    theme_color: '#0a0a0a',
+    background_color: '#050914',
+    theme_color: '#050914',
     icons: [
       {
         src: '/favicon.png',
-        sizes: '192x192',
+        sizes: '512x512',
         type: 'image/png',
       },
       {
         src: '/logo.png',
-        sizes: '512x512',
+        sizes: '912x707',
         type: 'image/png',
       },
     ],

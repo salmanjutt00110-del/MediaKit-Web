@@ -1,284 +1,137 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Moon, Sun, Zap, Menu, X, ChevronDown } from 'lucide-react';
+import { Menu, Moon, Sun, UploadCloud, X } from 'lucide-react';
 import styles from './Header.module.css';
 
-const toolsList = [
-  { name: 'YouTube Video Downloader', href: '/youtube-video-downloader' },
-  { name: 'YouTube Shorts Downloader', href: '/youtube-shorts-downloader' },
-  { name: 'YouTube to MP3', href: '/youtube-mp3' },
-  { name: 'TikTok Downloader', href: '/tiktok-video-downloader' },
-  { name: 'Instagram Downloader', href: '/instagram-video-downloader' },
-  { name: 'Instagram Reels Downloader', href: '/instagram-reels-downloader' },
-  { name: 'Facebook Downloader', href: '/facebook-video-downloader' },
-  { name: 'Facebook Reels Downloader', href: '/facebook-reels-downloader' },
-  { name: 'Pinterest Downloader', href: '/pinterest-video-downloader' },
-  { name: 'Online Video Downloader', href: '/online-video-downloader' },
-  { name: 'MP4 Video Downloader', href: '/mp4-video-downloader' },
-  { name: 'MP3 Video Downloader', href: '/mp3-video-downloader' },
+const NAV_LINKS = [
+  { label: 'Home', href: '/' },
+  { label: 'Game Vault', href: '/#vault' },
+  { label: 'Platforms', href: '/#platforms' },
+  { label: 'How It Works', href: '/#how-it-works' },
+  { label: 'FAQ', href: '/faq' },
+  { label: 'Contact', href: '/contact' },
 ];
 
-export default function Header() {
-  const [theme, setTheme] = useState<'light' | 'dark'>('light');
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isToolsOpen, setIsToolsOpen] = useState(false);
-  const [activeNav, setActiveNav] = useState('home');
+function subscribeTheme(callback: () => void) {
+  window.addEventListener('storage', callback);
+  window.addEventListener('mediakit-theme-change', callback);
+  return () => {
+    window.removeEventListener('storage', callback);
+    window.removeEventListener('mediakit-theme-change', callback);
+  };
+}
 
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      const savedTheme = localStorage.getItem('mediakit-theme') as 'light' | 'dark' | null;
-      if (savedTheme === 'dark' || savedTheme === 'light') {
-        setTheme(savedTheme);
-        document.documentElement.setAttribute('data-theme', savedTheme);
-      } else {
-        setTheme('light');
-        document.documentElement.setAttribute('data-theme', 'light');
-      }
-    }, 0);
-    return () => clearTimeout(timer);
-  }, []);
+function getClientThemeSnapshot(): 'dark' | 'light' {
+  const saved = localStorage.getItem('mediakit-gaming-theme');
+  return saved === 'light' ? 'light' : 'dark';
+}
+
+function getServerThemeSnapshot(): 'dark' | 'light' {
+  return 'dark';
+}
+
+export default function Header() {
+  const theme = useSyncExternalStore(
+    subscribeTheme,
+    getClientThemeSnapshot,
+    getServerThemeSnapshot
+  );
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const toggleTheme = () => {
-    const nextTheme = theme === 'light' ? 'dark' : 'light';
-    setTheme(nextTheme);
-    document.documentElement.setAttribute('data-theme', nextTheme);
-    localStorage.setItem('mediakit-theme', nextTheme);
-  };
-
-  const scrollToTop = (e: React.MouseEvent) => {
-    if (typeof window !== 'undefined' && window.location.pathname !== '/') {
-      return; // Allow standard router navigation to home
-    }
-    e.preventDefault();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    setActiveNav('home');
+    const next = theme === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('mediakit-gaming-theme', next);
+    window.dispatchEvent(new Event('mediakit-theme-change'));
   };
 
   return (
     <header className={styles.headerWrapper}>
       <div className={`app-container ${styles.headerContainer}`}>
-        {/* LEFT: Logo + Title + Tagline (Click scrolls to top) */}
-        <Link
-          href="/"
-          className={styles.brandWrapper}
-          aria-label="MediaKit Home"
-          onClick={scrollToTop}
-          title="Scroll to Top"
-        >
-          <Image
-            src="/logo.png"
-            alt="MediaKit Logo"
-            width={42}
-            height={42}
-            className={styles.brandLogo}
-            priority
-          />
+        <Link href="/" className={styles.brandWrapper} aria-label="MediaKit Gaming Home">
+          <div className={styles.brandLogoBox}>
+            <Image
+              src="/logo.png"
+              alt="MediaKit Gaming Logo"
+              width={56}
+              height={44}
+              className={styles.brandLogo}
+              priority
+            />
+          </div>
           <div className={styles.brandTextGroup}>
-            <span className={styles.brandName}>MediaKit</span>
-            <span className={styles.brandTagline}>Download. Keep. Enjoy.</span>
+            <span className={styles.brandName}>
+              MediaKit <span className={styles.brandNameRed}>Gaming</span>
+            </span>
+            <span className={styles.brandTagline}>3D Game Vault</span>
           </div>
         </Link>
 
-        {/* CENTER: Navigation Links */}
-        <nav className={styles.navCenter} aria-label="Main Navigation">
+        <nav className={styles.navCenter} aria-label="Primary Navigation">
           <ul className={styles.navLinks}>
-            <li className={styles.navItem}>
-              <Link
-                href="/"
-                className={`${styles.navLink} ${
-                  activeNav === 'home' ? styles.navLinkActive : ''
-                }`}
-                onClick={(e) => {
-                  if (typeof window !== 'undefined' && window.location.pathname === '/') {
-                    e.preventDefault();
-                    window.scrollTo({ top: 0, behavior: 'smooth' });
-                    setActiveNav('home');
-                  }
-                }}
-              >
-                Home
-              </Link>
-            </li>
-
-            {/* Tools Dropdown */}
-            <li
-              className={styles.navItem}
-              onMouseEnter={() => setIsToolsOpen(true)}
-              onMouseLeave={() => setIsToolsOpen(false)}
-            >
-              <button
-                type="button"
-                className={styles.dropdownTrigger}
-                onClick={() => setIsToolsOpen(!isToolsOpen)}
-                aria-expanded={isToolsOpen}
-              >
-                <span>Tools</span>
-                <ChevronDown size={15} />
-              </button>
-
-              {isToolsOpen && (
-                <div className={styles.dropdownMenu} role="menu">
-                  {toolsList.map((tool, idx) => (
-                    <Link
-                      key={idx}
-                      href={tool.href}
-                      className={styles.dropdownItem}
-                      onClick={() => setIsToolsOpen(false)}
-                      role="menuitem"
-                    >
-                      {tool.name}
-                    </Link>
-                  ))}
-                </div>
-              )}
-            </li>
-
-            <li className={styles.navItem}>
-              <Link
-                href="/online-video-downloader"
-                className={`${styles.navLink} ${
-                  activeNav === 'downloader' ? styles.navLinkActive : ''
-                }`}
-                onClick={() => setActiveNav('downloader')}
-              >
-                Online Downloader
-              </Link>
-            </li>
-            <li className={styles.navItem}>
-              <Link
-                href="/about"
-                className={`${styles.navLink} ${
-                  activeNav === 'about' ? styles.navLinkActive : ''
-                }`}
-                onClick={() => setActiveNav('about')}
-              >
-                About
-              </Link>
-            </li>
-            <li className={styles.navItem}>
-              <Link
-                href="/faq"
-                className={`${styles.navLink} ${
-                  activeNav === 'faq' ? styles.navLinkActive : ''
-                }`}
-                onClick={() => setActiveNav('faq')}
-              >
-                FAQ
-              </Link>
-            </li>
-            <li className={styles.navItem}>
-              <Link
-                href="/blog"
-                className={`${styles.navLink} ${
-                  activeNav === 'blog' ? styles.navLinkActive : ''
-                }`}
-                onClick={() => setActiveNav('blog')}
-              >
-                Blog
-              </Link>
-            </li>
-            <li className={styles.navItem}>
-              <Link
-                href="/contact"
-                className={`${styles.navLink} ${
-                  activeNav === 'contact' ? styles.navLinkActive : ''
-                }`}
-                onClick={() => setActiveNav('contact')}
-              >
-                Contact
-              </Link>
-            </li>
+            {NAV_LINKS.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} className={styles.navLink}>
+                  {item.label}
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
 
-        {/* RIGHT: Theme and Fast & Free Button */}
         <div className={styles.actionsRight}>
           <button
             type="button"
-            className={styles.actionIconBtn}
             onClick={toggleTheme}
-            aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+            className={styles.iconBtn}
+            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
           >
-            {theme === 'light' ? <Moon size={18} /> : <Sun size={18} />}
+            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
           </button>
 
-          <Link href="/online-video-downloader" className={styles.fastFreeBtn}>
-            <Zap size={15} fill="#ffffff" />
-            <span>Fast &amp; Free</span>
+          <Link href="/admin" className={styles.studioBtn} title="Creator Upload Studio">
+            <UploadCloud size={16} />
+            <span>Upload Game</span>
           </Link>
 
           <button
             type="button"
             className={styles.mobileMenuBtn}
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle navigation menu"
+            onClick={() => setMobileOpen((v) => !v)}
+            aria-label="Toggle Menu"
+            aria-expanded={mobileOpen}
           >
-            {isMobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
-      {isMobileMenuOpen && (
-        <div className={styles.mobileDrawerOpen}>
-          <Link
-            href="/"
-            className={styles.mobileNavLink}
-            onClick={() => setIsMobileMenuOpen(false)}
-          >
-            Home
-          </Link>
-
-          <div className={styles.mobileSectionTitle}>Download Tools</div>
-          {toolsList.map((tool, idx) => (
+      {mobileOpen && (
+        <div className={styles.mobileDrawer}>
+          {NAV_LINKS.map((item) => (
             <Link
-              key={idx}
-              href={tool.href}
-              className={styles.mobileSubLink}
-              onClick={() => setIsMobileMenuOpen(false)}
+              key={item.href}
+              href={item.href}
+              className={styles.mobileLink}
+              onClick={() => setMobileOpen(false)}
             >
-              {tool.name}
+              {item.label}
             </Link>
           ))}
-
-          <div className={styles.mobileSectionTitle}>Explore</div>
           <Link
-            href="/online-video-downloader"
-            className={styles.mobileNavLink}
-            onClick={() => setIsMobileMenuOpen(false)}
+            href="/admin"
+            className={styles.mobileLink}
+            style={{
+              borderColor: 'rgba(0, 162, 255, 0.45)',
+              color: 'var(--brand-blue-bright)',
+            }}
+            onClick={() => setMobileOpen(false)}
           >
-            Online Video Downloader
-          </Link>
-          <Link
-            href="/about"
-            className={styles.mobileNavLink}
-            onClick={() => setIsMobileMenuOpen(false)}
-          >
-            About
-          </Link>
-          <Link
-            href="/faq"
-            className={styles.mobileNavLink}
-            onClick={() => setIsMobileMenuOpen(false)}
-          >
-            FAQ
-          </Link>
-          <Link
-            href="/blog"
-            className={styles.mobileNavLink}
-            onClick={() => setIsMobileMenuOpen(false)}
-          >
-            Blog &amp; Guides
-          </Link>
-          <Link
-            href="/contact"
-            className={styles.mobileNavLink}
-            onClick={() => setIsMobileMenuOpen(false)}
-          >
-            Contact
+            Creator Upload Studio (/admin)
           </Link>
         </div>
       )}

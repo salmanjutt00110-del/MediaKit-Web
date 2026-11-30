@@ -1,67 +1,55 @@
 /* ==============================================================================
-   MediaKit Design System — Pure Vanilla CSS (Match Reference 2)
-   Scale, Proportions, Rounded Cards, Ambient Lighting, and Crisp Typography
+   MediaKit Gaming Design System — 3D Cyber-Arena Obsidian Theme
+   Palette derived directly from the MEDIAKIT GAMING Shield Emblem:
+   Electric Cobalt Blue (#0088ff / #00d4ff), Crimson Red (#ff1e42), Chrome Silver
    ============================================================================== */
 
 :root {
-  /* Fonts - Re-engineered for sleek international standard typography */
-  --font-sans: var(--font-plus-jakarta), 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-handwriting: var(--font-caveat), cursive, sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-display: var(--font-oxanium), 'Oxanium', system-ui, sans-serif;
+  --font-sans: var(--font-plus-jakarta), 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Backgrounds & Meshes */
-  --bg-page: #f8fafc;
-  --bg-page-mesh: radial-gradient(at 15% 10%, rgba(37, 99, 235, 0.07) 0px, transparent 50%),
-                  radial-gradient(at 85% 15%, rgba(124, 58, 237, 0.06) 0px, transparent 50%),
-                  radial-gradient(at 50% 40%, rgba(241, 245, 249, 0.8) 0px, transparent 100%);
-  --bg-surface: #ffffff;
-  --bg-surface-elevated: #ffffff;
-  --bg-subtle: #f1f5f9;
-  --bg-subtle-hover: #e2e8f0;
+  /* Default Dark Gaming Arena Palette */
+  --bg-void: #03060d;
+  --bg-page: #050914;
+  --bg-page-mesh:
+    radial-gradient(ellipse 75% 55% at 15% 8%, rgba(0, 136, 255, 0.16) 0%, transparent 62%),
+    radial-gradient(ellipse 65% 50% at 88% 14%, rgba(255, 30, 66, 0.14) 0%, transparent 60%),
+    radial-gradient(ellipse 80% 60% at 50% 90%, rgba(0, 198, 255, 0.08) 0%, transparent 65%);
+  --bg-surface: #0a1022;
+  --bg-surface-elevated: #101935;
+  --bg-glass: rgba(11, 18, 38, 0.72);
+  --bg-subtle: rgba(17, 27, 56, 0.65);
+  --bg-subtle-hover: rgba(24, 38, 78, 0.85);
 
-  /* Text & Hierarchy (High Contrast & Visually Appealing) */
-  --text-primary: #070b14;        /* Rich Obsidian (maximum contrast & legibility) */
-  --text-secondary: #334155;      /* Slate-700 (crisp reading experience) */
-  --text-muted: #64748b;          /* Slate-500 (balanced subtle information) */
-  --text-inverse: #ffffff;
+  /* Typography */
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #8496b8;
+  --text-inverse: #050914;
 
-  /* Brand Accents - Vibrant Electric Cobalt & Gradient */
-  --brand-blue: #2563eb;
-  --brand-blue-hover: #1d4ed8;
-  --brand-blue-light: #eff6ff;
-  --brand-blue-border: #bfdbfe;
-  --brand-gradient: linear-gradient(135deg, #0284c7 0%, #2563eb 50%, #7c3aed 100%);
-  --brand-gradient-hover: linear-gradient(135deg, #0369a1 0%, #1d4ed8 50%, #6d28d9 100%);
+  /* Brand Accents matching MediaKit Gaming Logo */
+  --brand-blue: #008cff;
+  --brand-blue-bright: #00d4ff;
+  --brand-red: #ff1e42;
+  --brand-crimson: #e11d48;
+  --brand-gradient: linear-gradient(135deg, #0077ff 0%, #00c6ff 48%, #ff1e42 100%);
+  --brand-blue-gradient: linear-gradient(135deg, #0066ff 0%, #00c8ff 100%);
+  --brand-red-gradient: linear-gradient(135deg, #e11d48 0%, #ff3355 100%);
 
-  /* Platform Tints (Refined Modern Tone) */
-  --tint-youtube: #fff5f5;
-  --border-youtube: rgba(239, 68, 68, 0.18);
-  --color-youtube: #ff0000;
+  /* Borders & Glows */
+  --border-light: rgba(148, 163, 184, 0.14);
+  --border-card: rgba(0, 162, 255, 0.22);
+  --border-red: rgba(255, 30, 66, 0.28);
+  --border-focus: #00c6ff;
 
-  --tint-tiktok: #f8fafc;
-  --border-tiktok: rgba(15, 23, 42, 0.15);
-  --color-tiktok: #000000;
+  --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 12px 32px -4px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-lg: 0 24px 60px -12px rgba(0, 0, 0, 0.72), 0 0 40px rgba(0, 140, 255, 0.12);
+  --glow-blue: 0 0 28px rgba(0, 140, 255, 0.38);
+  --glow-red: 0 0 28px rgba(255, 30, 66, 0.36);
 
-  --tint-facebook: #f0f7ff;
-  --border-facebook: rgba(37, 99, 235, 0.18);
-  --color-facebook: #1877f2;
-
-  --tint-instagram: #fdf2f8;
-  --border-instagram: rgba(217, 70, 239, 0.18);
-  --color-instagram: #e1306c;
-
-  /* Borders & Shadows */
-  --border-light: #e2e8f0;
-  --border-card: #cbd5e1;
-  --border-focus: #2563eb;
-
-  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 4px 16px -2px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
-  --shadow-lg: 0 16px 36px -6px rgba(15, 23, 42, 0.1), 0 4px 12px -2px rgba(15, 23, 42, 0.04);
-  --shadow-downloader: 0 20px 50px -12px rgba(37, 99, 235, 0.16), 0 0 0 1px rgba(37, 99, 235, 0.15);
-  --shadow-floating-tile: 0 16px 36px -6px rgba(15, 23, 42, 0.12), 0 4px 12px rgba(15, 23, 42, 0.05);
-
-  /* Radii */
+  /* Radii & Layout */
   --radius-xs: 8px;
   --radius-sm: 12px;
   --radius-md: 16px;
@@ -69,42 +57,41 @@
   --radius-xl: 28px;
   --radius-full: 9999px;
 
-  /* Container */
-  --container-max-w: 1220px;
+  --container-max-w: 1260px;
   --container-pad: 24px;
   --header-height: 80px;
 }
 
-[data-theme='dark'] {
-  --bg-page: #080c16;
-  --bg-page-mesh: radial-gradient(at 15% 10%, rgba(37, 99, 235, 0.12) 0px, transparent 50%),
-                  radial-gradient(at 85% 15%, rgba(124, 58, 237, 0.1) 0px, transparent 50%);
-  --bg-surface: #111827;
-  --bg-surface-elevated: #1a2234;
-  --bg-subtle: #0f172a;
-  --bg-subtle-hover: #1e293b;
+[data-theme='light'] {
+  --bg-void: #e9eff8;
+  --bg-page: #f3f6fc;
+  --bg-page-mesh:
+    radial-gradient(ellipse 75% 55% at 15% 8%, rgba(0, 120, 255, 0.1) 0%, transparent 60%),
+    radial-gradient(ellipse 65% 50% at 88% 14%, rgba(225, 29, 72, 0.08) 0%, transparent 60%);
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f8faff;
+  --bg-glass: rgba(255, 255, 255, 0.84);
+  --bg-subtle: #eef3fb;
+  --bg-subtle-hover: #e2eaf7;
 
-  --text-primary: #f8fafc;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
+  --text-primary: #090e1c;
+  --text-secondary: #334155;
+  --text-muted: #5c6f8e;
+  --text-inverse: #ffffff;
 
-  --border-light: rgba(255, 255, 255, 0.1);
-  --border-card: rgba(255, 255, 255, 0.12);
-  --border-focus: #60a5fa;
+  --border-light: rgba(15, 23, 42, 0.1);
+  --border-card: rgba(0, 118, 255, 0.22);
+  --border-red: rgba(225, 29, 72, 0.24);
+  --border-focus: #0070f3;
 
-  --tint-youtube: rgba(239, 68, 68, 0.1);
-  --tint-tiktok: rgba(248, 250, 252, 0.06);
-  --tint-facebook: rgba(37, 99, 235, 0.1);
-  --tint-instagram: rgba(217, 70, 239, 0.1);
-
-  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 20px 40px -10px rgba(0, 0, 0, 0.6);
-  --shadow-downloader: 0 20px 50px -12px rgba(37, 99, 235, 0.35), 0 0 0 1px rgba(96, 165, 250, 0.35);
-  --shadow-floating-tile: 0 16px 36px -6px rgba(0, 0, 0, 0.6);
+  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 10px 28px -6px rgba(15, 23, 42, 0.12);
+  --shadow-lg: 0 24px 54px -12px rgba(15, 23, 42, 0.16);
+  --glow-blue: 0 8px 26px rgba(0, 118, 255, 0.24);
+  --glow-red: 0 8px 26px rgba(225, 29, 72, 0.22);
 }
 
-/* Reset & Base */
+/* Base Reset */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -120,41 +107,31 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
   overflow-x: hidden;
   max-width: 100vw;
   width: 100%;
-  text-size-adjust: 100%;
-  -webkit-text-size-adjust: 100%;
 }
 
 body {
+  font-family: var(--font-sans);
   min-height: 100vh;
-  min-height: 100dvh; /* Mobile dynamic viewport */
+  min-height: 100dvh;
+  background-color: var(--bg-page);
   background-image: var(--bg-page-mesh);
   background-attachment: fixed;
   background-repeat: no-repeat;
-  background-size: 140% 140%;
-  animation: ambientMeshGlow 18s ease-in-out infinite alternate;
   overflow-x: hidden;
   max-width: 100vw;
   width: 100%;
   position: relative;
-  padding-left: env(safe-area-inset-left, 0px);
-  padding-right: env(safe-area-inset-right, 0px);
-  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-@keyframes ambientMeshGlow {
-  0% {
-    background-position: 0% 0%;
-  }
-  50% {
-    background-position: 50% 25%;
-  }
-  100% {
-    background-position: 100% 50%;
-  }
+/* Subtle cyber scanline grid overlay */
+.cyber-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(0, 140, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 140, 255, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
 
 .app-container {
@@ -164,47 +141,190 @@ body {
   margin-right: auto;
   padding-left: var(--container-pad);
   padding-right: var(--container-pad);
-  box-sizing: border-box;
 }
 
-/* Reference 2 Highlight Color (Royal Blue) */
-.blue-accent {
-  color: var(--brand-blue);
+/* Typography helpers */
+.font-display {
+  font-family: var(--font-display);
 }
 
-/* Standard Primary Button */
-.btn-primary {
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.gradient-text-gaming {
+  background: linear-gradient(120deg, #ffffff 0%, #7dd3fc 38%, #00a2ff 68%, #ff3b5c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+[data-theme='light'] .gradient-text-gaming {
+  background: linear-gradient(120deg, #0a1124 0%, #0066ff 45%, #e11d48 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Gaming CTA Buttons */
+.btn-gaming-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  background: var(--brand-blue);
+  gap: 10px;
+  padding: 13px 28px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(0, 212, 255, 0.45);
+  background: var(--brand-blue-gradient);
   color: #ffffff;
-  font-size: 1rem;
+  font-family: var(--font-display);
   font-weight: 700;
-  padding: 13px 26px;
-  border-radius: var(--radius-full);
-  border: none;
-  cursor: pointer;
-  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  font-size: 0.98rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
   text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 136, 255, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, filter 0.22s ease;
 }
 
-.btn-primary:hover {
-  background: var(--brand-blue-hover);
-  transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.34);
+.btn-gaming-primary:hover {
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: 0 12px 32px rgba(0, 162, 255, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  filter: brightness(1.08);
 }
 
-.btn-primary:active {
-  transform: translateY(0);
+.btn-gaming-primary:active {
+  transform: translateY(0) scale(0.99);
 }
 
-.btn-primary:disabled {
-  opacity: 0.6;
+.btn-gaming-primary:disabled {
+  opacity: 0.55;
   cursor: not-allowed;
   transform: none;
+}
+
+.btn-gaming-red {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: var(--radius-sm);
+  border: 1px solid rgba(255, 80, 110, 0.45);
+  background: var(--brand-red-gradient);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.96rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(255, 30, 66, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, filter 0.22s ease;
+}
+
+.btn-gaming-red:hover {
+  transform: translateY(-2px) scale(1.015);
+  box-shadow: 0 12px 32px rgba(255, 30, 66, 0.46);
+  filter: brightness(1.08);
+}
+
+.btn-gaming-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 26px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-card);
+  background: var(--bg-glass);
+  backdrop-filter: blur(12px);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.96rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.btn-gaming-ghost:hover {
+  transform: translateY(-2px);
+  border-color: var(--brand-blue-bright);
+  background: var(--bg-subtle-hover);
+  box-shadow: var(--glow-blue);
+}
+
+/* 3D Section Scroll Reveal Engine */
+.reveal-3d {
+  opacity: 0;
+  transform: perspective(1100px) translateY(34px) rotateX(6deg) scale(0.975);
+  transform-origin: center top;
+  transition:
+    opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-3d.is-revealed {
+  opacity: 1;
+  transform: perspective(1100px) translateY(0) rotateX(0deg) scale(1);
+}
+
+/* Keyframes */
+@keyframes float3D {
+  0%, 100% {
+    transform: translateY(0px) translateZ(20px);
+  }
+  50% {
+    transform: translateY(-10px) translateZ(34px);
+  }
+}
+
+@keyframes orbitSpin {
+  0% {
+    transform: rotateX(68deg) rotateY(-12deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(68deg) rotateY(-12deg) rotateZ(360deg);
+  }
+}
+
+@keyframes orbitSpinReverse {
+  0% {
+    transform: rotateX(72deg) rotateY(16deg) rotateZ(360deg);
+  }
+  100% {
+    transform: rotateX(72deg) rotateY(16deg) rotateZ(0deg);
+  }
+}
+
+@keyframes pulseBeacon {
+  0%, 100% {
+    opacity: 0.95;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.35);
+  }
+}
+
+@keyframes scanSweep {
+  0% {
+    transform: translateY(-120%);
+  }
+  100% {
+    transform: translateY(220%);
+  }
+}
+
+section[id] {
+  scroll-margin-top: 90px;
 }
 
 :focus-visible {
@@ -219,75 +339,15 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+  .reveal-3d {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (max-width: 768px) {
   :root {
     --container-pad: 16px;
-    --header-height: 60px;
+    --header-height: 68px;
   }
 }
-
-@media (max-width: 420px) {
-  :root {
-    --container-pad: 14px;
-  }
-}
-
-/* Smooth Section Scroll Targets */
-section[id] {
-  scroll-margin-top: 90px;
-}
-
-/* Animations */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes floatSlow {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-6px);
-  }
-}
-
-.animate-fade-in-up {
-  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-/* Scroll Reveal Animations */
-.reveal-on-scroll {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-
-.reveal-on-scroll.is-revealed {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Dynamically elevate floating chatbot and back-to-top buttons above sticky selection bar on mobile */
-@media (max-width: 768px) {
-  body.has-yt-selection [class*="chatbotRoot"],
-  body.has-yt-selection #chatbot-root {
-    bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important;
-    transition: bottom 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s ease !important;
-  }
-  body.has-yt-selection [class*="scrollBtn"] {
-    bottom: calc(140px + env(safe-area-inset-bottom, 0px)) !important;
-    transition: bottom 0.25s cubic-bezier(0.16, 1, 0.3, 1), transform 0.25s ease !important;
-  }
-}
-
-

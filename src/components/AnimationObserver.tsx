@@ -4,42 +4,39 @@ import { useEffect } from 'react';
 
 export default function AnimationObserver() {
   useEffect(() => {
-    // Select sections and key components to animate on scroll (excluding primary above-the-fold tools)
-    const elements = document.querySelectorAll(
-      'section:not(#home):not(#downloader):not([aria-labelledby="platforms-heading"]), .reveal-on-scroll'
-    );
+    const targets = Array.from(document.querySelectorAll('.reveal-3d'));
+    if (targets.length === 0) return;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      targets.forEach((el) => el.classList.add('is-revealed'));
+      return;
+    }
 
     const observer = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
+        for (const entry of entries) {
           if (entry.isIntersecting) {
             entry.target.classList.add('is-revealed');
             observer.unobserve(entry.target);
           }
-        });
+        }
       },
       {
-        threshold: 0.05,
-        rootMargin: '0px 0px 40px 0px',
+        threshold: 0.08,
+        rootMargin: '0px 0px -40px 0px',
       }
     );
 
-    elements.forEach((el) => {
-      el.classList.add('reveal-on-scroll');
-      observer.observe(el);
+    targets.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight * 0.95) {
+        el.classList.add('is-revealed');
+      } else {
+        observer.observe(el);
+      }
     });
 
-    // Safety timeout: ensure all elements become visible within 500ms even if observer doesn't trigger
-    const safetyTimer = setTimeout(() => {
-      document.querySelectorAll('.reveal-on-scroll').forEach((el) => {
-        el.classList.add('is-revealed');
-      });
-    }, 500);
-
-    return () => {
-      clearTimeout(safetyTimer);
-      observer.disconnect();
-    };
+    return () => observer.disconnect();
   }, []);
 
   return null;

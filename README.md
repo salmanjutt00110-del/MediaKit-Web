@@ -1,38 +1,19 @@
-# MediaKit-Web
+# MediaKit Gaming
 
-A fast, modern web application for downloading media across supported platforms (YouTube, TikTok, Facebook, Instagram) with zero software installation required.
+3D-animated game distribution portal & creator upload vault powered by Next.js 16, Three.js, and Vercel Blob Storage.
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## Features
 
-## Getting Started
+- **Interactive 3D Arena UI**: WebGL Three.js hero backdrop, mouse-tracking 3D emblem pedestal, tilt-reactive game cards, and scroll-driven 3D section reveals.
+- **Creator Upload Studio (`/admin`)**: Password-protected studio to upload cover artwork, multi-image screenshots, direct game packages (up to 5 GB via Vercel Blob client uploads) or external mirror links, and system requirements.
+- **Clean Empty Vault State**: Ships with zero dummy games so every release is curated one by one.
+- **Game Request Inbox**: Built-in visitor request & support pipeline connected to the studio inbox.
 
-First, run the development server:
+## Local Development
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Open `http://localhost:3000` for the public portal and `http://localhost:3000/admin` for the Creator Upload Studio.

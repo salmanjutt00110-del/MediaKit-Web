@@ -1,0 +1,282 @@
+.heroSection {
+  position: relative;
+  overflow: hidden;
+  padding: 58px 0 72px;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.heroInner {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.heroContent {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.livePill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 16px;
+  border-radius: var(--radius-full);
+  background: rgba(0, 140, 255, 0.14);
+  border: 1px solid rgba(0, 200, 255, 0.35);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--brand-blue-bright);
+}
+
+.liveDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand-red);
+  box-shadow: 0 0 12px var(--brand-red);
+  animation: pulseBeacon 2s infinite ease-in-out;
+}
+
+.heroHeading {
+  font-family: var(--font-display);
+  font-size: clamp(2.45rem, 4.8vw, 4.1rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.heroSub {
+  font-size: 1.08rem;
+  line-height: 1.68;
+  color: var(--text-secondary);
+  max-width: 560px;
+}
+
+.ctaRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.telemetryGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  max-width: 560px;
+  margin-top: 10px;
+}
+
+.telemetryCard {
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-glass);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border-light);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.telemetryValue {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.telemetryLabel {
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+/* Right Column: Interactive 3D Emblem Stage */
+.stageWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 440px;
+  perspective: 1200px;
+}
+
+.stageInteractive {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  aspect-ratio: 1 / 0.92;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform-style: preserve-3d;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ambientGlow {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 42% 45%,
+    rgba(0, 140, 255, 0.34),
+    rgba(255, 30, 66, 0.26) 48%,
+    transparent 74%
+  );
+  filter: blur(42px);
+  transform: translateZ(-40px);
+  pointer-events: none;
+}
+
+.orbitRingBlue {
+  position: absolute;
+  width: 88%;
+  height: 88%;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 198, 255, 0.45);
+  box-shadow: 0 0 26px rgba(0, 162, 255, 0.3), inset 0 0 24px rgba(0, 162, 255, 0.14);
+  animation: orbitSpin 16s linear infinite;
+  pointer-events: none;
+}
+
+.orbitRingRed {
+  position: absolute;
+  width: 74%;
+  height: 74%;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 30, 66, 0.48);
+  box-shadow: 0 0 22px rgba(255, 30, 66, 0.26);
+  animation: orbitSpinReverse 12s linear infinite;
+  pointer-events: none;
+}
+
+.holoPedestal {
+  position: absolute;
+  bottom: 14px;
+  width: 68%;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, rgba(0, 198, 255, 0.32), rgba(255, 30, 66, 0.12) 60%, transparent 75%);
+  border: 1px solid rgba(0, 212, 255, 0.35);
+  transform: rotateX(72deg) translateZ(-20px);
+  box-shadow: 0 10px 40px rgba(0, 140, 255, 0.38);
+  pointer-events: none;
+}
+
+.logoFloatLayer {
+  position: relative;
+  z-index: 3;
+  width: 82%;
+  max-width: 380px;
+  transform: translateZ(48px);
+  animation: float3D 5.5s ease-in-out infinite;
+  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 28px rgba(0, 140, 255, 0.35));
+}
+
+.heroLogoImg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.chipTopLeft,
+.chipTopRight,
+.chipBottomLeft,
+.chipBottomRight {
+  position: absolute;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: var(--radius-xs);
+  background: rgba(8, 14, 30, 0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 198, 255, 0.35);
+  color: #f8fafc;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+
+.chipTopLeft {
+  top: 26px;
+  left: 6px;
+  transform: translateZ(65px);
+}
+
+.chipTopRight {
+  top: 42px;
+  right: 4px;
+  border-color: rgba(255, 30, 66, 0.45);
+  transform: translateZ(78px);
+}
+
+.chipBottomLeft {
+  bottom: 54px;
+  left: 10px;
+  border-color: rgba(255, 30, 66, 0.4);
+  transform: translateZ(72px);
+}
+
+.chipBottomRight {
+  bottom: 42px;
+  right: 8px;
+  transform: translateZ(60px);
+}
+
+@media (max-width: 980px) {
+  .heroInner {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .heroContent {
+    align-items: center;
+    text-align: center;
+  }
+  .ctaRow {
+    justify-content: center;
+  }
+  .stageWrapper {
+    min-height: 360px;
+  }
+}
+
+@media (max-width: 560px) {
+  .heroSection {
+    padding: 36px 0 54px;
+  }
+  .telemetryGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .telemetryCard {
+    padding: 10px;
+  }
+  .telemetryValue {
+    font-size: 1.08rem;
+  }
+  .chipTopLeft,
+  .chipTopRight,
+  .chipBottomLeft,
+  .chipBottomRight {
+    font-size: 0.65rem;
+    padding: 6px 9px;
+  }
+}

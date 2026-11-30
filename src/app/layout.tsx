@@ -1,7 +1,13 @@
 import type { Metadata, Viewport } from 'next';
-import { Plus_Jakarta_Sans, Caveat } from 'next/font/google';
-import Script from 'next/script';
+import { Oxanium, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
+
+const oxanium = Oxanium({
+  subsets: ['latin'],
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-oxanium',
+  display: 'swap',
+});
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
@@ -10,70 +16,48 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   display: 'swap',
 });
 
-const caveat = Caveat({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  weight: ['600', '700'],
-  variable: '--font-caveat',
+  weight: ['500', '700'],
+  variable: '--font-jetbrains-mono',
   display: 'swap',
 });
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
-    { media: '(prefers-color-scheme: dark)', color: '#0b0f19' },
+    { media: '(prefers-color-scheme: dark)', color: '#050914' },
+    { media: '(prefers-color-scheme: light)', color: '#f3f6fc' },
   ],
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
 };
 
-const baseUrl = 'https://mediakit.website';
+const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://mediakit.website';
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),
   title: {
-    default: 'MediaKit – Free Online Video Downloader | YouTube, TikTok, Instagram & More',
-    template: '%s',
+    default: 'MediaKit Gaming — Next-Gen Game Vault & Direct Downloads',
+    template: '%s | MediaKit Gaming',
   },
   description:
-    'Download videos online from supported platforms with MediaKit. Paste a link, detect the platform automatically and choose available media formats.',
+    'Discover, inspect, and download verified PC, Android, macOS, Linux, and indie games directly on MediaKit Gaming. Built with 3D previews, clean system specs, and fast direct downloads.',
   keywords: [
-    'video downloader',
-    'free video downloader',
-    'online video downloader',
-    'youtube video downloader',
-    'tiktok video downloader',
-    'instagram video downloader',
-    'facebook video downloader',
-    'pinterest video downloader',
-    'youtube shorts downloader',
-    'instagram reels downloader',
-    'facebook reels downloader',
-    'youtube to mp3',
-    'mp4 video downloader',
-    'mp3 downloader',
+    'MediaKit Gaming',
+    'game downloads',
+    'PC games download',
+    'Android APK games',
+    'indie game vault',
+    'direct game downloads',
+    'game launcher portal',
   ],
-  authors: [{ name: 'MediaKit', url: baseUrl }],
-  creator: 'MediaKit Team',
-  publisher: 'MediaKit',
-  applicationName: 'MediaKit',
+  authors: [{ name: 'MediaKit Gaming', url: baseUrl }],
+  creator: 'MediaKit Gaming',
+  publisher: 'MediaKit Gaming',
+  applicationName: 'MediaKit Gaming',
   alternates: {
-    canonical: 'https://mediakit.website/',
-    languages: {
-      'en': 'https://mediakit.website/',
-      'x-default': 'https://mediakit.website/',
-    },
-  },
-  verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || '',
-  },
-  other: {
-    'google-adsense-account': 'ca-pub-6288952495721129',
-    'rating': 'general',
-    'coverage': 'Worldwide',
-    'target': 'all',
-    'HandheldFriendly': 'True',
-    'MobileOptimized': '320',
+    canonical: `${baseUrl}/`,
   },
   icons: {
     icon: [
@@ -81,77 +65,62 @@ export const metadata: Metadata = {
       { url: '/logo.png', type: 'image/png' },
     ],
     shortcut: ['/favicon.png'],
-    apple: [{ url: '/logo.png' }],
+    apple: [{ url: '/favicon.png' }],
   },
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://mediakit.website/',
-    siteName: 'MediaKit',
-    title: 'MediaKit – Free Online Video Downloader | YouTube, TikTok, Instagram & More',
+    url: `${baseUrl}/`,
+    siteName: 'MediaKit Gaming',
+    title: 'MediaKit Gaming — Next-Gen Game Vault & Direct Downloads',
     description:
-      'Download videos online from supported platforms with MediaKit. Paste a link, detect the platform automatically and choose available media formats.',
+      'Discover, inspect, and download verified PC, Android, macOS, Linux, and indie games directly on MediaKit Gaming.',
     images: [
       {
-        url: 'https://mediakit.website/logo.png',
-        width: 512,
-        height: 512,
-        alt: 'MediaKit Online Video Downloader',
+        url: `${baseUrl}/og-image.png`,
+        width: 1200,
+        height: 630,
+        alt: 'MediaKit Gaming Shield Logo',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'MediaKit – Free Online Video Downloader | YouTube, TikTok, Instagram & More',
+    title: 'MediaKit Gaming — Next-Gen Game Vault & Direct Downloads',
     description:
-      'Download videos online from supported platforms with MediaKit. Paste a link, detect the platform automatically and choose available media formats.',
-    images: ['https://mediakit.website/logo.png'],
+      'Discover, inspect, and download verified PC, Android, macOS, and indie games on MediaKit Gaming.',
+    images: [`${baseUrl}/og-image.png`],
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
   },
 };
 
-const rootIdentitySchema = {
+const siteSchema = {
   '@context': 'https://schema.org',
   '@graph': [
     {
       '@type': 'WebSite',
-      '@id': 'https://mediakit.website/#website',
-      url: 'https://mediakit.website/',
-      name: 'MediaKit',
-      description: 'Free Online Video Downloader for YouTube, TikTok, Instagram, Facebook, and Pinterest.',
+      '@id': `${baseUrl}/#website`,
+      url: `${baseUrl}/`,
+      name: 'MediaKit Gaming',
+      description: 'Next-Gen Game Vault & Direct Downloads for PC, Android, macOS, Linux, and Web.',
       potentialAction: {
         '@type': 'SearchAction',
         target: {
           '@type': 'EntryPoint',
-          urlTemplate: 'https://mediakit.website/?url={search_term_string}',
+          urlTemplate: `${baseUrl}/?q={search_term_string}#vault`,
         },
         'query-input': 'required name=search_term_string',
       },
     },
     {
       '@type': 'Organization',
-      '@id': 'https://mediakit.website/#organization',
-      name: 'MediaKit',
-      url: 'https://mediakit.website/',
-      logo: 'https://mediakit.website/logo.png',
-      sameAs: [
-        'https://x.com/mediakit',
-      ],
-      contactPoint: {
-        '@type': 'ContactPoint',
-        contactType: 'Customer Support',
-        availableLanguage: ['English'],
-      },
+      '@id': `${baseUrl}/#organization`,
+      name: 'MediaKit Gaming',
+      url: `${baseUrl}/`,
+      logo: `${baseUrl}/logo.png`,
     },
   ],
 };
@@ -162,28 +131,26 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      data-theme="dark"
+      className={`${oxanium.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <link rel="icon" href="/favicon.png" />
-        <link rel="apple-touch-icon" href="/logo.png" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link rel="dns-prefetch" href="https://i.ytimg.com" />
-        <meta name="mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-        <meta name="format-detection" content="telephone=no" />
+        <link rel="apple-touch-icon" href="/favicon.png" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(rootIdentitySchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }}
         />
         <script
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
                 try {
-                  var saved = localStorage.getItem('mediakit-theme');
-                  var theme = saved || 'light';
+                  var saved = localStorage.getItem('mediakit-gaming-theme');
+                  var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
                   document.documentElement.setAttribute('data-theme', theme);
                 } catch (e) {}
               })();
@@ -191,14 +158,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${plusJakartaSans.variable} ${caveat.variable}`}>
-        <Script
-          id="adsbygoogle-init"
-          async
-          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6288952495721129"
-          crossOrigin="anonymous"
-          strategy="afterInteractive"
-        />
+      <body>
         {children}
       </body>
     </html>

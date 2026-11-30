@@ -16,8 +16,6 @@
 # next.js
 /.next/
 /out/
-
-# production
 /build
 
 # misc
@@ -40,16 +38,6 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# downloads and large media
-/public/downloads/*
-!/public/downloads/.gitkeep
-
-# local binaries
-/bin/*
-!/bin/.gitkeep
-!/bin/yt-dlp
-!/bin/cookies.txt
-
-# root reference images
-/ChatGPT Image*.png
-/scratch/
+# local dev game uploads & catalog fallback
+/.data/
+/public/uploads/

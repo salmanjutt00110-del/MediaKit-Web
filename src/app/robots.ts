@@ -1,31 +1,14 @@
 import { MetadataRoute } from 'next';
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = 'https://mediakit.website';
+  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://mediakit.website';
 
-  const disallowed = [
-    '/api/',
-    '/admin/',
-    '/search',
-    '/search?*',
-    '/*?*url=',
-    '/*?*q=',
-  ];
+  const disallowed = ['/api/', '/admin', '/admin/'];
 
   return {
     rules: [
       {
         userAgent: '*',
-        allow: '/',
-        disallow: disallowed,
-      },
-      {
-        userAgent: 'Googlebot',
-        allow: '/',
-        disallow: disallowed,
-      },
-      {
-        userAgent: 'Bingbot',
         allow: '/',
         disallow: disallowed,
       },
