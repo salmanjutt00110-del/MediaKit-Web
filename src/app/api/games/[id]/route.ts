@@ -1,3 +1,4 @@
+import { revalidatePath } from 'next/cache';
 import { NextResponse, type NextRequest } from 'next/server';
 import { isAdminAuthenticated } from '@/lib/auth';
 import { deleteGame, getGameByIdOrSlug, updateGame } from '@/lib/games-store';
@@ -48,6 +49,9 @@ export async function PATCH(
     if (!updated) {
       return NextResponse.json({ error: 'Game not found.' }, { status: 404 });
     }
+    revalidatePath('/');
+    revalidatePath(`/games/${updated.slug}`);
+    revalidatePath('/sitemap.xml');
     return NextResponse.json({ game: updated });
   } catch (err) {
     return NextResponse.json(
@@ -70,5 +74,7 @@ export async function DELETE(
   if (!deleted) {
     return NextResponse.json({ error: 'Game not found.' }, { status: 404 });
   }
+  revalidatePath('/');
+  revalidatePath('/sitemap.xml');
   return NextResponse.json({ deleted: true });
 }

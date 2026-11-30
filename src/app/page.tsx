@@ -13,7 +13,7 @@ import ScrollToTop from '@/components/ScrollToTop';
 import AnimationObserver from '@/components/AnimationObserver';
 import { listGames } from '@/lib/games-store';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 60;
 
 export default async function HomePage() {
   const games = await listGames();

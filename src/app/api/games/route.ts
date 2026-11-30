@@ -1,3 +1,4 @@
+import { revalidatePath } from 'next/cache';
 import { NextResponse, type NextRequest } from 'next/server';
 import { isAdminAuthenticated } from '@/lib/auth';
 import { createGame, listGames } from '@/lib/games-store';
@@ -75,6 +76,8 @@ export async function POST(request: NextRequest) {
       featured: body.featured,
     });
 
+    revalidatePath('/');
+    revalidatePath('/sitemap.xml');
     return NextResponse.json({ game: created }, { status: 201 });
   } catch (err) {
     return NextResponse.json(
