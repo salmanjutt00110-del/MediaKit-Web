@@ -59,8 +59,29 @@ export default function GameDetailClient({ initialGame }: { initialGame: GameIte
   ].filter((r) => Boolean(r.value));
 
   return (
-    <div style={{ padding: '36px 0 80px', position: 'relative' }}>
-      <div className="app-container">
+    <div style={{ padding: '36px 0 80px', position: 'relative', overflow: 'hidden' }}>
+      {/* Cinematic Blurred Game Cover Backdrop */}
+      <div
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          top: 0,
+          left: 0,
+          right: 0,
+          height: '460px',
+          backgroundImage: `url(${game.coverImage})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          filter: 'blur(48px) saturate(1.25)',
+          opacity: 0.24,
+          transform: 'scale(1.1)',
+          maskImage: 'linear-gradient(180deg, rgba(0,0,0,0.9) 0%, transparent 100%)',
+          WebkitMaskImage: 'linear-gradient(180deg, rgba(0,0,0,0.9) 0%, transparent 100%)',
+          pointerEvents: 'none',
+          zIndex: 0,
+        }}
+      />
+      <div className="app-container" style={{ position: 'relative', zIndex: 1 }}>
         <Link
           href="/#vault"
           style={{

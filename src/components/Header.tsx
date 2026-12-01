@@ -1,18 +1,18 @@
 'use client';
 
-import React, { useState, useSyncExternalStore } from 'react';
+import React, { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Menu, Moon, Sun, UploadCloud, X } from 'lucide-react';
+import { useRouter } from 'next/navigation';
+import { Menu, Moon, Search, Sun, UploadCloud, X } from 'lucide-react';
 import styles from './Header.module.css';
 
 const NAV_LINKS = [
-  { label: 'Home', href: '/' },
+  { label: 'Discover', href: '/' },
   { label: 'Game Vault', href: '/#vault' },
   { label: 'Platforms', href: '/#platforms' },
-  { label: 'How It Works', href: '/#how-it-works' },
-  { label: 'FAQ', href: '/faq' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'Requests', href: '/#requests' },
+  { label: 'About', href: '/about' },
 ];
 
 function subscribeTheme(callback: () => void) {
@@ -34,12 +34,36 @@ function getServerThemeSnapshot(): 'dark' | 'light' {
 }
 
 export default function Header() {
+  const router = useRouter();
   const theme = useSyncExternalStore(
     subscribeTheme,
     getClientThemeSnapshot,
     getServerThemeSnapshot
   );
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const focusVaultSearch = useCallback(() => {
+    const vault = document.getElementById('vault');
+    if (vault) {
+      vault.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => {
+        document.getElementById('vault-search-input')?.focus();
+      }, 280);
+    } else {
+      router.push('/#vault');
+    }
+  }, [router]);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        focusVaultSearch();
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [focusVaultSearch]);
 
   const toggleTheme = () => {
     const next = theme === 'dark' ? 'light' : 'dark';
@@ -56,8 +80,8 @@ export default function Header() {
             <Image
               src="/logo.png"
               alt="MediaKit Gaming Logo"
-              width={56}
-              height={44}
+              width={52}
+              height={40}
               className={styles.brandLogo}
               priority
             />
@@ -66,7 +90,7 @@ export default function Header() {
             <span className={styles.brandName}>
               MediaKit <span className={styles.brandNameRed}>Gaming</span>
             </span>
-            <span className={styles.brandTagline}>3D Game Vault</span>
+            <span className={styles.brandTagline}>Storefront &amp; Vault</span>
           </div>
         </Link>
 
@@ -85,17 +109,29 @@ export default function Header() {
         <div className={styles.actionsRight}>
           <button
             type="button"
+            onClick={focusVaultSearch}
+            className={styles.searchShortcutBtn}
+            title="Search Game Vault (Ctrl+K)"
+          >
+            <Search size={14} />
+            <span>Search Vault</span>
+            <kbd className={styles.kbdTag}>Ctrl K</kbd>
+          </button>
+
+          <button
+            type="button"
             onClick={toggleTheme}
             className={styles.iconBtn}
             aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
             title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
           >
-            {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
+            {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
           </button>
 
-          <Link href="/admin" className={styles.studioBtn} title="Creator Upload Studio">
-            <UploadCloud size={16} />
-            <span>Upload Game</span>
+          <Link href="/admin" className={styles.studioBtn} title="Creator Studio">
+            <span className={styles.studioDot} />
+            <UploadCloud size={15} />
+            <span>Studio</span>
           </Link>
 
           <button
@@ -126,8 +162,8 @@ export default function Header() {
             href="/admin"
             className={styles.mobileLink}
             style={{
-              borderColor: 'rgba(0, 162, 255, 0.45)',
-              color: 'var(--brand-blue-bright)',
+              borderColor: 'rgba(255, 31, 69, 0.45)',
+              color: '#ff5c77',
             }}
             onClick={() => setMobileOpen(false)}
           >

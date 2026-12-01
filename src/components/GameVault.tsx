@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
-import { Gamepad2, MessageSquarePlus, Search, Sparkles, UploadCloud } from 'lucide-react';
+import { ArrowUpRight, Download, MessageSquarePlus, Search, UploadCloud } from 'lucide-react';
 import { GAME_GENRES, GAME_PLATFORMS, type GameItem } from '@/lib/types';
 import GameCard3D from './GameCard3D';
 import Tilt3DCard from './Tilt3DCard';
@@ -63,6 +64,15 @@ export default function GameVault({ initialGames }: GameVaultProps) {
       });
   }, [games, platform, genre, query, sort]);
 
+  const featuredSpotlight =
+    platform === 'All' && genre === 'All' && !query.trim() && filteredGames.length > 0
+      ? filteredGames.find((g) => g.featured) || filteredGames[0]
+      : null;
+
+  const gridGames = featuredSpotlight
+    ? filteredGames.filter((g) => g.id !== featuredSpotlight.id)
+    : filteredGames;
+
   const handleDownloadUpdated = (id: string, nextCount: number) => {
     setDownloadOverrides((prev) => ({ ...prev, [id]: nextCount }));
   };
@@ -70,30 +80,30 @@ export default function GameVault({ initialGames }: GameVaultProps) {
   return (
     <section id="vault" className={`${styles.vaultSection} reveal-3d`}>
       <div className="app-container">
-        <div className={styles.sectionHeader}>
+        <div className={styles.vaultTopBar}>
           <div>
-            <div className={styles.sectionBadge}>
-              <Sparkles size={14} />
-              <span>Live Game Vault</span>
-            </div>
+            <div className={styles.sectionEyebrow}>{'// CATALOG · DIRECT RELEASES'}</div>
             <h2 className={styles.sectionTitle}>
-              Curated <span className="gradient-text-gaming">Game Releases</span>
+              Game <span className="gradient-text-gaming">Vault</span>
             </h2>
-            <p className={styles.sectionDesc}>
-              Filter by platform, genre, or build name. Every published title includes full system specs, screenshots, and verified download links.
-            </p>
           </div>
-          <Link href="/admin" className="btn-gaming-ghost">
-            <UploadCloud size={17} />
-            <span>Creator Upload Studio</span>
+
+          <Link
+            href="/admin"
+            className="btn-gaming-ghost"
+            style={{ padding: '10px 18px', fontSize: '0.82rem' }}
+          >
+            <UploadCloud size={15} />
+            <span>Add / Manage Titles</span>
           </Link>
         </div>
 
         <div className={styles.controlsPanel}>
           <div className={styles.topControls}>
             <div className={styles.searchWrap}>
-              <Search size={17} className={styles.searchIcon} />
+              <Search size={16} className={styles.searchIcon} />
               <input
+                id="vault-search-input"
                 type="search"
                 className={styles.searchInput}
                 placeholder="Search games by title, developer, tag, or genre..."
@@ -151,54 +161,151 @@ export default function GameVault({ initialGames }: GameVaultProps) {
 
         {games.length === 0 ? (
           <Tilt3DCard intensity={4} className={styles.emptyVault}>
-            <div className={styles.emptyIcon3D}>
-              <Gamepad2 size={44} />
+            <div className={styles.emptyEmblemBox}>
+              <Image
+                src="/logo.png"
+                alt="MediaKit Gaming"
+                width={66}
+                height={52}
+                style={{ objectFit: 'contain' }}
+              />
             </div>
-            <h3 className={styles.emptyTitle}>
-              Game Vault Initialized — Awaiting First Title
-            </h3>
-            <p className={styles.emptyDesc}>
-              The MediaKit Gaming vault is live and clean with zero placeholder entries. Games are curated and uploaded one by one directly through the Creator Upload Studio.
-            </p>
+
+            <div style={{ position: 'relative', zIndex: 2 }}>
+              <div
+                className="font-mono"
+                style={{
+                  fontSize: '0.72rem',
+                  color: '#38bdf8',
+                  letterSpacing: '0.12em',
+                  marginBottom: '6px',
+                  fontWeight: 700,
+                }}
+              >
+                VAULT STANDBY · ZERO DUMMY ENTRIES
+              </div>
+              <h3 className={styles.emptyTitle}>Awaiting First Release</h3>
+              <p className={styles.emptyDesc}>
+                The catalog is intentionally clean so every game appears only when curated and uploaded by the owner via Creator Studio.
+              </p>
+            </div>
+
             <div className={styles.emptyActions}>
               <Link href="/admin" className="btn-gaming-primary">
-                <UploadCloud size={17} />
-                <span>Upload First Game</span>
+                <UploadCloud size={16} />
+                <span>Open Studio</span>
               </Link>
-              <a href="#contact" className="btn-gaming-ghost">
-                <MessageSquarePlus size={17} />
-                <span>Request a Game</span>
+              <a href="#requests" className="btn-gaming-ghost">
+                <MessageSquarePlus size={16} />
+                <span>Request Title</span>
               </a>
             </div>
           </Tilt3DCard>
         ) : filteredGames.length === 0 ? (
-          <div className={styles.emptyVault}>
-            <h3 className={styles.emptyTitle}>No Matching Titles Found</h3>
-            <p className={styles.emptyDesc}>
-              No uploaded games match your active search or filter criteria. Reset filters to view all published releases.
-            </p>
-            <button
-              type="button"
-              className="btn-gaming-primary"
-              onClick={() => {
-                setPlatform('All');
-                setGenre('All');
-                setQuery('');
-              }}
-            >
-              Reset Vault Filters
-            </button>
+          <div className={styles.emptyVault} style={{ gridTemplateColumns: '1fr', textAlign: 'center', justifyItems: 'center' }}>
+            <div>
+              <h3 className={styles.emptyTitle}>No Matching Titles Found</h3>
+              <p className={styles.emptyDesc} style={{ marginBottom: '18px' }}>
+                No uploaded titles match your active filters. Reset to view the full vault.
+              </p>
+              <button
+                type="button"
+                className="btn-gaming-primary"
+                onClick={() => {
+                  setPlatform('All');
+                  setGenre('All');
+                  setQuery('');
+                }}
+              >
+                Reset Filters
+              </button>
+            </div>
           </div>
         ) : (
-          <div className={styles.gamesGrid}>
-            {filteredGames.map((game) => (
-              <GameCard3D
-                key={game.id}
-                game={game}
-                onDownloaded={handleDownloadUpdated}
-              />
-            ))}
-          </div>
+          <>
+            {featuredSpotlight && (
+              <Tilt3DCard intensity={4} className={styles.spotlightBanner}>
+                <Link href={`/games/${featuredSpotlight.slug}`} className={styles.spotlightMedia}>
+                  <Image
+                    src={featuredSpotlight.coverImage}
+                    alt={featuredSpotlight.title}
+                    fill
+                    unoptimized
+                    sizes="(max-width: 920px) 100vw, 720px"
+                    style={{ objectFit: 'cover' }}
+                  />
+                </Link>
+                <div className={styles.spotlightBody}>
+                  <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                    <span
+                      className="font-mono"
+                      style={{
+                        padding: '4px 10px',
+                        borderRadius: '6px',
+                        background: 'rgba(255, 31, 69, 0.2)',
+                        color: '#ff6c85',
+                        fontSize: '0.72rem',
+                        fontWeight: 700,
+                      }}
+                    >
+                      FEATURED RELEASE
+                    </span>
+                    <span
+                      className="font-mono"
+                      style={{
+                        padding: '4px 10px',
+                        borderRadius: '6px',
+                        background: 'rgba(0, 136, 255, 0.2)',
+                        color: '#38bdf8',
+                        fontSize: '0.72rem',
+                        fontWeight: 700,
+                      }}
+                    >
+                      {featuredSpotlight.platform} · {featuredSpotlight.version}
+                    </span>
+                  </div>
+                  <h3
+                    className="font-display"
+                    style={{ fontSize: 'clamp(1.5rem, 2.8vw, 2.15rem)', fontWeight: 800, lineHeight: 1.1 }}
+                  >
+                    {featuredSpotlight.title}
+                  </h3>
+                  <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: 1.6 }}>
+                    {featuredSpotlight.tagline}
+                  </p>
+                  <div
+                    className="font-mono"
+                    style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}
+                  >
+                    {featuredSpotlight.genre} · {featuredSpotlight.fileSize} ·{' '}
+                    {featuredSpotlight.downloadsCount.toLocaleString()} Downloads
+                  </div>
+                  <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', marginTop: '6px' }}>
+                    <Link href={`/games/${featuredSpotlight.slug}`} className="btn-gaming-primary">
+                      <Download size={16} />
+                      <span>Download &amp; Inspect</span>
+                    </Link>
+                    <Link href={`/games/${featuredSpotlight.slug}`} className="btn-gaming-ghost">
+                      <span>Full Specs</span>
+                      <ArrowUpRight size={15} />
+                    </Link>
+                  </div>
+                </div>
+              </Tilt3DCard>
+            )}
+
+            {gridGames.length > 0 && (
+              <div className={styles.gamesGrid}>
+                {gridGames.map((game) => (
+                  <GameCard3D
+                    key={game.id}
+                    game={game}
+                    onDownloaded={handleDownloadUpdated}
+                  />
+                ))}
+              </div>
+            )}
+          </>
         )}
       </div>
     </section>

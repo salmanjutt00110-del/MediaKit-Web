@@ -3,7 +3,7 @@
 import React, { useRef, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Cpu, Download, Gamepad2, ShieldCheck, Smartphone, UploadCloud } from 'lucide-react';
+import { ArrowRight, CheckCircle2, CloudLightning, Gamepad2, ShieldCheck, UploadCloud } from 'lucide-react';
 import GamingScene3D from './GamingScene3D';
 import styles from './Hero3D.module.css';
 
@@ -26,59 +26,63 @@ export default function Hero3D({ totalGames, totalDownloads }: Hero3DProps) {
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
     setTilt({
-      rx: Number((-py * 16).toFixed(2)),
-      ry: Number((px * 20).toFixed(2)),
+      rx: Number((-py * 12).toFixed(2)),
+      ry: Number((px * 14).toFixed(2)),
     });
   };
 
   const resetTilt = () => setTilt({ rx: 0, ry: 0 });
 
   return (
-    <section id="home" className={`${styles.heroSection} cyber-grid-bg`}>
+    <section id="home" className={styles.heroSection}>
       <GamingScene3D />
+      <div className={styles.heroVignette} />
 
       <div className={`app-container ${styles.heroInner}`}>
         <div className={styles.heroContent}>
-          <div className={styles.livePill}>
+          <div className={styles.eyebrowLine}>
             <span className={styles.liveDot} />
-            <span>Official MediaKit Gaming Vault</span>
+            <span>
+              {totalGames > 0
+                ? `${totalGames} Verified Titles · ${totalDownloads.toLocaleString()} Downloads`
+                : 'MediaKit Gaming · Release Vault Online'}
+            </span>
           </div>
 
           <h1 className={styles.heroHeading}>
-            Next-Gen{' '}
-            <span className="gradient-text-gaming">3D Gaming</span>
-            <br />
-            Upload &amp; Download Hub
+            The Next-Gen{' '}
+            <span className="gradient-text-gaming">Game Vault</span>
           </h1>
 
           <p className={styles.heroSub}>
-            Explore verified PC, Android, macOS, Linux, and custom indie releases with interactive previews, full system requirement breakdowns, and blazing-fast direct downloads.
+            Curated PC, Android, macOS, Linux, and custom Mod builds delivered cleanly. Inspect hardware specs, preview gameplay galleries, and download straight from edge CDN mirrors.
           </p>
 
           <div className={styles.ctaRow}>
             <a href="#vault" className="btn-gaming-primary">
-              <Gamepad2 size={18} />
-              <span>Explore Game Vault</span>
+              <Gamepad2 size={17} />
+              <span>Browse Vault</span>
+              <ArrowRight size={16} />
             </a>
-            <Link href="/admin" className="btn-gaming-red">
-              <UploadCloud size={18} />
-              <span>Upload Game</span>
+            <Link href="/admin" className="btn-gaming-ghost">
+              <UploadCloud size={17} />
+              <span>Creator Studio</span>
             </Link>
           </div>
 
-          <div className={styles.telemetryGrid}>
-            <div className={styles.telemetryCard}>
-              <span className={styles.telemetryValue}>{totalGames}</span>
-              <span className={styles.telemetryLabel}>Live Titles</span>
-            </div>
-            <div className={styles.telemetryCard}>
-              <span className={styles.telemetryValue}>{totalDownloads}</span>
-              <span className={styles.telemetryLabel}>Total Downloads</span>
-            </div>
-            <div className={styles.telemetryCard}>
-              <span className={styles.telemetryValue}>6 Platforms</span>
-              <span className={styles.telemetryLabel}>PC · Mobile · Web</span>
-            </div>
+          <div className={styles.capabilityStrip}>
+            <span className={styles.capItem}>
+              <ShieldCheck size={14} color="#38bdf8" />
+              Zero Adware
+            </span>
+            <span className={styles.capItem}>
+              <CloudLightning size={14} color="#ff3b5c" />
+              Direct Edge CDN
+            </span>
+            <span className={styles.capItem}>
+              <CheckCircle2 size={14} color="#38bdf8" />
+              6 Platforms Supported
+            </span>
           </div>
         </div>
 
@@ -89,15 +93,25 @@ export default function Hero3D({ totalGames, totalDownloads }: Hero3DProps) {
         >
           <div
             ref={stageRef}
-            className={styles.stageInteractive}
+            className={styles.collectorCard3D}
             style={{
               transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
             }}
           >
-            <div className={styles.ambientGlow} />
+            <div className={styles.cardBackdropGlow} />
+            <div className={styles.scanLine} />
+            <div className={styles.cornerTL} />
+            <div className={styles.cornerTR} />
+            <div className={styles.cornerBL} />
+            <div className={styles.cornerBR} />
+
+            <div className={styles.hudTopBar}>
+              <span>MK-GAMING // VAULT 01</span>
+              <span>PC · APK · MAC · MODS</span>
+            </div>
+
             <div className={styles.orbitRingBlue} />
             <div className={styles.orbitRingRed} />
-            <div className={styles.holoPedestal} />
 
             <div className={styles.logoFloatLayer}>
               <Image
@@ -110,21 +124,11 @@ export default function Hero3D({ totalGames, totalDownloads }: Hero3DProps) {
               />
             </div>
 
-            <div className={styles.chipTopLeft}>
-              <Cpu size={14} color="#00d4ff" />
-              <span>PC WINDOWS</span>
-            </div>
-            <div className={styles.chipTopRight}>
-              <Smartphone size={14} color="#ff3b5c" />
-              <span>ANDROID APK</span>
-            </div>
-            <div className={styles.chipBottomLeft}>
-              <ShieldCheck size={14} color="#ff3b5c" />
-              <span>VERIFIED BUILDS</span>
-            </div>
-            <div className={styles.chipBottomRight}>
-              <Download size={14} color="#00d4ff" />
-              <span>FAST CDN</span>
+            <div className={styles.hudBottomBar}>
+              <span>CDN: VERCEL BLOB</span>
+              <span style={{ color: '#ff5c77' }}>
+                {totalGames > 0 ? `${totalGames} TITLES ACTIVE` : 'STANDBY // READY'}
+              </span>
             </div>
           </div>
         </div>

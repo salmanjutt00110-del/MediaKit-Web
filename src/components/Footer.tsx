@@ -70,8 +70,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/#how-it-works" className={styles.footerLink}>
-                  Download Guide
+                <Link href="/#architecture" className={styles.footerLink}>
+                  Delivery Engine
                 </Link>
               </li>
               <li>

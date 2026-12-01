@@ -26,113 +26,124 @@ export default function GamingScene3D() {
     }
 
     const scene = new THREE.Scene();
-    const width = container.clientWidth || window.innerWidth;
-    const height = container.clientHeight || 640;
+    scene.fog = new THREE.FogExp2(0x060911, 0.065);
 
-    const camera = new THREE.PerspectiveCamera(55, width / height, 0.1, 100);
-    camera.position.set(0, 2.2, 11);
+    const width = container.clientWidth || window.innerWidth;
+    const height = container.clientHeight || 680;
+    const camera = new THREE.PerspectiveCamera(48, width / height, 0.1, 80);
+    camera.position.set(0, 0.4, 12);
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
     renderer.setSize(width, height);
     renderer.setClearColor(0x000000, 0);
     container.appendChild(renderer.domElement);
 
-    // 1. Perspective 3D cyber wave grid
-    const gridGeo = new THREE.PlaneGeometry(42, 26, 36, 22);
-    gridGeo.rotateX(-Math.PI / 2.2);
-    const gridPositions = gridGeo.attributes.position;
-    const baseY = new Float32Array(gridPositions.count);
-    for (let i = 0; i < gridPositions.count; i++) {
-      baseY[i] = gridPositions.getY(i);
-    }
-    const gridMat = new THREE.MeshBasicMaterial({
-      color: 0x0088ff,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.16,
-    });
-    const gridMesh = new THREE.Mesh(gridGeo, gridMat);
-    gridMesh.position.set(0, -3.4, -4);
-    scene.add(gridMesh);
+    // Volumetric AAA 3-Point Rim Lighting
+    const ambientLight = new THREE.AmbientLight(0x16223f, 1.2);
+    scene.add(ambientLight);
 
-    // 2. Orbiting Dual Torus Energy Rings (Blue & Crimson)
-    const ringGeo1 = new THREE.TorusGeometry(4.2, 0.035, 16, 100);
-    const ringMat1 = new THREE.MeshBasicMaterial({
-      color: 0x00c6ff,
-      transparent: true,
-      opacity: 0.42,
-    });
-    const ring1 = new THREE.Mesh(ringGeo1, ringMat1);
-    ring1.position.set(3.2, 0.4, -2.5);
-    ring1.rotation.set(1.1, 0.3, 0);
-    scene.add(ring1);
+    const blueLight = new THREE.PointLight(0x0099ff, 38, 26);
+    blueLight.position.set(-5.5, 3.2, 4.5);
+    scene.add(blueLight);
 
-    const ringGeo2 = new THREE.TorusGeometry(3.4, 0.035, 16, 90);
-    const ringMat2 = new THREE.MeshBasicMaterial({
-      color: 0xff1e42,
-      transparent: true,
-      opacity: 0.42,
-    });
-    const ring2 = new THREE.Mesh(ringGeo2, ringMat2);
-    ring2.position.set(3.2, 0.4, -2.5);
-    ring2.rotation.set(-1.1, -0.4, 0.4);
-    scene.add(ring2);
+    const crimsonLight = new THREE.PointLight(0xff1e45, 34, 24);
+    crimsonLight.position.set(5.5, -2.6, 3.8);
+    scene.add(crimsonLight);
 
-    // 3. Floating 3D Geometric Polyhedron Crystals
-    const crystalGeo = new THREE.IcosahedronGeometry(0.65, 0);
-    const crystalMatBlue = new THREE.MeshBasicMaterial({
-      color: 0x00a2ff,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.34,
-    });
-    const crystalMatRed = new THREE.MeshBasicMaterial({
-      color: 0xff1e42,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.34,
+    const topRimLight = new THREE.DirectionalLight(0x7dd3fc, 1.6);
+    topRimLight.position.set(0, 6, -4);
+    scene.add(topRimLight);
+
+    // Sleek Lit Metallic 3D Shards & Precision Energy Rings (no retro grid)
+    const shardGeo = new THREE.OctahedronGeometry(0.75, 0);
+    const shardMat = new THREE.MeshStandardMaterial({
+      color: 0x0e172e,
+      metalness: 0.88,
+      roughness: 0.22,
     });
 
-    const crystals: Array<{ mesh: THREE.Mesh; speed: number; baseY: number }> = [];
-    const coords: Array<[number, number, number, boolean]> = [
-      [-6.5, 2.4, -3.5, true],
-      [-4.2, -1.2, -5.0, false],
-      [6.8, -1.5, -3.8, true],
-      [0.4, 3.2, -6.5, false],
+    const shards: Array<{
+      mesh: THREE.Mesh;
+      baseY: number;
+      rx: number;
+      ry: number;
+      phase: number;
+    }> = [];
+
+    const shardCoords: Array<[number, number, number, number]> = [
+      [-6.8, 2.5, -3.6, 1.15],
+      [-5.1, -2.2, -5.2, 0.78],
+      [6.4, 2.9, -4.4, 0.92],
+      [7.1, -2.1, -3.2, 1.2],
+      [-1.8, 3.6, -6.5, 0.65],
+      [1.9, -3.4, -5.8, 0.72],
     ];
-    coords.forEach(([x, y, z, isBlue], i) => {
-      const m = new THREE.Mesh(crystalGeo, isBlue ? crystalMatBlue : crystalMatRed);
+
+    shardCoords.forEach(([x, y, z, scale], i) => {
+      const m = new THREE.Mesh(shardGeo, shardMat);
       m.position.set(x, y, z);
+      m.scale.setScalar(scale);
       scene.add(m);
-      crystals.push({ mesh: m, speed: 0.35 + i * 0.12, baseY: y });
+      shards.push({
+        mesh: m,
+        baseY: y,
+        rx: 0.18 + i * 0.05,
+        ry: 0.24 + i * 0.04,
+        phase: i * 1.1,
+      });
     });
 
-    // 4. 3D Particle Starfield
-    const particleCount = 160;
-    const pPositions = new Float32Array(particleCount * 3);
-    const pColors = new Float32Array(particleCount * 3);
-    const blueCol = new THREE.Color(0x00b7ff);
-    const redCol = new THREE.Color(0xff2a55);
-    for (let i = 0; i < particleCount; i++) {
-      pPositions[i * 3] = (Math.random() - 0.5) * 28;
-      pPositions[i * 3 + 1] = (Math.random() - 0.5) * 14;
-      pPositions[i * 3 + 2] = (Math.random() - 0.5) * 14 - 2;
-      const col = i % 3 === 0 ? redCol : blueCol;
-      pColors[i * 3] = col.r;
-      pColors[i * 3 + 1] = col.g;
-      pColors[i * 3 + 2] = col.b;
+    // Precision Glowing Orbital Rings in deep background
+    const ringGeoA = new THREE.TorusGeometry(4.9, 0.018, 12, 120);
+    const ringMatA = new THREE.MeshBasicMaterial({
+      color: 0x0099ff,
+      transparent: true,
+      opacity: 0.3,
+    });
+    const ringA = new THREE.Mesh(ringGeoA, ringMatA);
+    ringA.position.set(3.4, 0.1, -3.8);
+    ringA.rotation.set(1.15, 0.35, 0);
+    scene.add(ringA);
+
+    const ringGeoB = new THREE.TorusGeometry(3.8, 0.015, 12, 100);
+    const ringMatB = new THREE.MeshBasicMaterial({
+      color: 0xff1f45,
+      transparent: true,
+      opacity: 0.28,
+    });
+    const ringB = new THREE.Mesh(ringGeoB, ringMatB);
+    ringB.position.set(3.4, 0.1, -3.8);
+    ringB.rotation.set(-1.1, -0.42, 0.3);
+    scene.add(ringB);
+
+    // Subtle Atmospheric Ember Particles
+    const count = 110;
+    const positions = new Float32Array(count * 3);
+    const colors = new Float32Array(count * 3);
+    const cBlue = new THREE.Color(0x38bdf8);
+    const cRed = new THREE.Color(0xff2a55);
+
+    for (let i = 0; i < count; i++) {
+      positions[i * 3] = (Math.random() - 0.5) * 24;
+      positions[i * 3 + 1] = (Math.random() - 0.5) * 12;
+      positions[i * 3 + 2] = (Math.random() - 0.5) * 10 - 3;
+      const col = i % 4 === 0 ? cRed : cBlue;
+      colors[i * 3] = col.r;
+      colors[i * 3 + 1] = col.g;
+      colors[i * 3 + 2] = col.b;
     }
+
     const pGeo = new THREE.BufferGeometry();
-    pGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
-    pGeo.setAttribute('color', new THREE.BufferAttribute(pColors, 3));
+    pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    pGeo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
     const pMat = new THREE.PointsMaterial({
-      size: 0.08,
+      size: 0.055,
       vertexColors: true,
       transparent: true,
-      opacity: 0.72,
+      opacity: 0.65,
     });
-    const particles = new THREE.Points(pGeo, pMat);
-    scene.add(particles);
+    const embers = new THREE.Points(pGeo, pMat);
+    scene.add(embers);
 
     let pointerX = 0;
     let pointerY = 0;
@@ -145,7 +156,7 @@ export default function GamingScene3D() {
     const onResize = () => {
       if (!container || !renderer) return;
       const nw = container.clientWidth || window.innerWidth;
-      const nh = container.clientHeight || 640;
+      const nh = container.clientHeight || 680;
       camera.aspect = nw / nh;
       camera.updateProjectionMatrix();
       renderer.setSize(nw, nh);
@@ -173,30 +184,19 @@ export default function GamingScene3D() {
         const t = clock.getElapsedTime();
 
         if (!prefersReduced) {
-          for (let i = 0; i < gridPositions.count; i++) {
-            const x = gridPositions.getX(i);
-            const z = gridPositions.getZ(i);
-            const wave = Math.sin(x * 0.35 + t * 1.15) * 0.25 + Math.cos(z * 0.4 + t * 0.9) * 0.25;
-            gridPositions.setY(i, baseY[i] + wave);
-          }
-          gridPositions.needsUpdate = true;
-
-          ring1.rotation.z = t * 0.28;
-          ring1.rotation.y = 0.3 + Math.sin(t * 0.4) * 0.15;
-          ring2.rotation.z = -t * 0.34;
-          ring2.rotation.x = -1.1 + Math.cos(t * 0.35) * 0.15;
-
-          crystals.forEach((c, idx) => {
-            c.mesh.rotation.x = t * c.speed;
-            c.mesh.rotation.y = t * (c.speed * 0.8);
-            c.mesh.position.y = c.baseY + Math.sin(t * 1.1 + idx) * 0.35;
+          shards.forEach((s) => {
+            s.mesh.rotation.x = t * s.rx;
+            s.mesh.rotation.y = t * s.ry;
+            s.mesh.position.y = s.baseY + Math.sin(t * 0.75 + s.phase) * 0.28;
           });
 
-          particles.rotation.y = t * 0.035;
+          ringA.rotation.z = t * 0.16;
+          ringB.rotation.z = -t * 0.21;
+          embers.rotation.y = t * 0.022;
         }
 
-        camera.position.x += (pointerX * 0.85 - camera.position.x) * 0.04;
-        camera.position.y += (2.2 - pointerY * 0.55 - camera.position.y) * 0.04;
+        camera.position.x += (pointerX * 0.6 - camera.position.x) * 0.035;
+        camera.position.y += (0.4 - pointerY * 0.4 - camera.position.y) * 0.035;
         camera.lookAt(0, 0, -2);
 
         renderer.render(scene, camera);
@@ -213,16 +213,12 @@ export default function GamingScene3D() {
       observer?.disconnect();
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('resize', onResize);
-
-      gridGeo.dispose();
-      gridMat.dispose();
-      ringGeo1.dispose();
-      ringMat1.dispose();
-      ringGeo2.dispose();
-      ringMat2.dispose();
-      crystalGeo.dispose();
-      crystalMatBlue.dispose();
-      crystalMatRed.dispose();
+      shardGeo.dispose();
+      shardMat.dispose();
+      ringGeoA.dispose();
+      ringMatA.dispose();
+      ringGeoB.dispose();
+      ringMatB.dispose();
       pGeo.dispose();
       pMat.dispose();
       if (renderer) {
