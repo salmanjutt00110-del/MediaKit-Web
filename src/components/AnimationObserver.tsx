@@ -7,6 +7,16 @@ export default function AnimationObserver() {
     const targets = Array.from(document.querySelectorAll('.reveal-3d'));
     if (targets.length === 0) return;
 
+    const revealVisible = () => {
+      for (const el of targets) {
+        if (el.classList.contains('is-revealed')) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.top <= window.innerHeight + 100) {
+          el.classList.add('is-revealed');
+        }
+      }
+    };
+
     if (typeof IntersectionObserver === 'undefined') {
       targets.forEach((el) => el.classList.add('is-revealed'));
       return;
@@ -22,21 +32,19 @@ export default function AnimationObserver() {
         }
       },
       {
-        threshold: 0.08,
-        rootMargin: '0px 0px -40px 0px',
+        threshold: 0.01,
+        rootMargin: '80px 0px 80px 0px',
       }
     );
 
-    targets.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight * 0.95) {
-        el.classList.add('is-revealed');
-      } else {
-        observer.observe(el);
-      }
-    });
+    targets.forEach((el) => observer.observe(el));
+    revealVisible();
+    window.addEventListener('scroll', revealVisible, { passive: true });
 
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', revealVisible);
+    };
   }, []);
 
   return null;

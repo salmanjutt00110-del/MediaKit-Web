@@ -245,33 +245,37 @@
 .hudTopBar {
   position: absolute;
   top: 18px;
-  left: 28px;
-  right: 28px;
+  left: 26px;
+  right: 26px;
   display: flex;
   justify-content: space-between;
+  gap: 12px;
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   color: rgba(203, 213, 225, 0.72);
   text-transform: uppercase;
+  white-space: nowrap;
   z-index: 3;
 }
 
 .hudBottomBar {
   position: absolute;
   bottom: 18px;
-  left: 28px;
-  right: 28px;
+  left: 26px;
+  right: 26px;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   color: #38bdf8;
   text-transform: uppercase;
+  white-space: nowrap;
   z-index: 3;
 }
 
@@ -296,5 +300,12 @@
   }
   .collectorCard3D {
     max-width: 360px;
+  }
+  .hudTopBar,
+  .hudBottomBar {
+    left: 20px;
+    right: 20px;
+    font-size: 0.56rem;
+    letter-spacing: 0.06em;
   }
 }
