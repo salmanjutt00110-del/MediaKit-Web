@@ -1,198 +1,132 @@
 .sectionBlock {
-  padding: 64px 0;
+  padding: 40px 0;
   position: relative;
   border-top: 1px solid var(--border-light);
 }
 
-.splitHeader {
+.shelfHeader {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 28px;
-}
-
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--brand-blue-bright);
-  margin-bottom: 6px;
-}
-
-.eyebrowRed {
-  color: var(--brand-red);
+  gap: 12px;
+  margin-bottom: 20px;
 }
 
 .heading {
   font-family: var(--font-display);
-  font-size: clamp(1.7rem, 3.1vw, 2.35rem);
+  font-size: clamp(1.35rem, 2.4vw, 1.8rem);
   font-weight: 800;
-  line-height: 1.1;
-  text-transform: uppercase;
   color: var(--text-primary);
 }
 
 .subheading {
   color: var(--text-secondary);
-  font-size: 0.96rem;
-  line-height: 1.6;
-  max-width: 560px;
+  font-size: 0.9rem;
+  margin-top: 2px;
 }
 
-/* Platform Launcher Strip */
+/* Play Store Category Tiles */
+.categoryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 12px;
+}
+
+.categoryTile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.9rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.categoryTile:hover {
+  transform: translateY(-2px);
+  border-color: var(--play-green);
+  box-shadow: var(--shadow-md);
+  color: var(--play-green);
+}
+
+/* Play Store Platforms Row */
 .platformDockGrid {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
+  margin-top: 16px;
 }
 
 .platformTile {
-  text-align: left;
-  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
   border-radius: var(--radius-md);
   background: var(--bg-surface);
   border: 1px solid var(--border-light);
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  cursor: pointer;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+  text-decoration: none;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .platformTile:hover {
-  border-color: var(--border-blue);
-  box-shadow: var(--shadow-md), var(--glow-blue);
-}
-
-.platformTileRed:hover {
-  border-color: var(--border-red);
-  box-shadow: var(--shadow-md), var(--glow-red);
-}
-
-.tileHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  transform: translateY(-2px);
+  border-color: var(--play-green);
+  box-shadow: var(--shadow-md);
 }
 
 .tileIcon {
-  width: 42px;
-  height: 42px;
-  border-radius: var(--radius-xs);
-  background: rgba(0, 136, 255, 0.14);
-  border: 1px solid rgba(56, 189, 248, 0.28);
-  color: var(--brand-blue-bright);
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--play-green-soft);
+  color: var(--play-green);
   display: flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
-.tileIconRed {
-  background: rgba(255, 31, 69, 0.14);
-  border-color: rgba(255, 31, 69, 0.3);
-  color: #ff5c77;
-}
-
-.tileTag {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-
-.tileTitle {
-  font-family: var(--font-display);
-  font-size: 1.12rem;
-  font-weight: 800;
-  color: var(--text-primary);
-}
-
-.tileDesc {
-  font-size: 0.86rem;
-  color: var(--text-secondary);
-  line-height: 1.5;
-}
-
-/* Asymmetric Bento Architecture */
-.bentoGrid {
+/* Play Protect / Safety & Creator Bento */
+.safetyGrid {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
 }
 
-.bentoWide {
-  grid-column: span 7;
+.safetyCard {
+  padding: 18px;
   border-radius: var(--radius-md);
   background: var(--bg-surface);
   border: 1px solid var(--border-light);
-  padding: 26px;
+  box-shadow: var(--shadow-sm);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 18px;
+  gap: 8px;
 }
 
-.bentoSide {
-  grid-column: span 5;
-  border-radius: var(--radius-md);
+.creatorBanner {
+  border-radius: var(--radius-lg);
   background: var(--bg-surface);
-  border: 1px solid var(--border-light);
-  padding: 26px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.bentoFull {
-  grid-column: span 12;
-  border-radius: var(--radius-md);
-  background:
-    radial-gradient(circle at 10% 50%, rgba(0, 136, 255, 0.14), transparent 45%),
-    radial-gradient(circle at 90% 50%, rgba(255, 31, 69, 0.12), transparent 45%),
-    var(--bg-surface);
   border: 1px solid var(--border-card);
-  padding: 26px 28px;
+  padding: 24px 28px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-}
-
-.pipelineRow {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.pipelineNode {
-  padding: 12px 14px;
-  border-radius: var(--radius-xs);
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-light);
-}
-
-.specPreviewGrid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.specPreviewCell {
-  padding: 10px 12px;
-  border-radius: var(--radius-xs);
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-light);
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
+  gap: 18px;
+  box-shadow: var(--shadow-sm);
 }
 
 /* Split FAQ + Request Terminal */
@@ -218,12 +152,12 @@
 }
 
 .faqItemOpen {
-  border-color: var(--border-blue);
+  border-color: var(--play-green);
 }
 
 .faqTrigger {
   width: 100%;
-  padding: 16px 18px;
+  padding: 15px 18px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -231,15 +165,14 @@
   background: transparent;
   border: none;
   color: var(--text-primary);
-  font-family: var(--font-display);
-  font-size: 0.98rem;
   font-weight: 700;
+  font-size: 0.95rem;
   text-align: left;
   cursor: pointer;
 }
 
 .faqAnswer {
-  padding: 0 18px 16px;
+  padding: 0 18px 15px;
   color: var(--text-secondary);
   font-size: 0.88rem;
   line-height: 1.6;
@@ -250,7 +183,7 @@
   background: var(--bg-surface);
   border: 1px solid var(--border-card);
   padding: 24px;
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-sm);
 }
 
 .formGroup {
@@ -272,12 +205,9 @@
 }
 
 .formLabel {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 .inputField,
@@ -285,7 +215,7 @@
   width: 100%;
   padding: 10px 12px;
   border-radius: var(--radius-xs);
-  border: 1px solid var(--border-light);
+  border: 1px solid var(--border-card);
   background: var(--bg-surface-elevated);
   color: var(--text-primary);
   font-family: var(--font-sans);
@@ -295,29 +225,28 @@
 .inputField:focus,
 .textareaField:focus {
   outline: none;
-  border-color: var(--border-blue);
+  border-color: var(--play-green);
 }
 
-/* Compact Footer */
+/* Footer */
 .footerWrapper {
   border-top: 1px solid var(--border-light);
-  background: var(--bg-void);
-  padding: 48px 0 24px;
+  background: var(--bg-surface-elevated);
+  padding: 44px 0 24px;
 }
 
 .footerGrid {
   display: grid;
   grid-template-columns: 1.6fr 1fr 1fr 1fr;
   gap: 28px;
-  margin-bottom: 32px;
+  margin-bottom: 28px;
 }
 
 .footerTitle {
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
+  font-size: 0.82rem;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.06em;
   color: var(--text-primary);
   margin-bottom: 12px;
 }
@@ -330,14 +259,13 @@
 }
 
 .footerLink {
-  color: var(--text-muted);
+  color: var(--text-secondary);
   text-decoration: none;
   font-size: 0.88rem;
-  transition: color 0.18s ease;
 }
 
 .footerLink:hover {
-  color: var(--brand-blue-bright);
+  color: var(--play-green);
 }
 
 .footerBottom {
@@ -352,13 +280,10 @@
   color: var(--text-muted);
 }
 
-@media (max-width: 1040px) {
+@media (max-width: 1024px) {
+  .safetyGrid,
   .platformDockGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .bentoWide,
-  .bentoSide {
-    grid-column: span 12;
   }
   .communitySplit {
     grid-template-columns: 1fr;
@@ -369,12 +294,8 @@
 }
 
 @media (max-width: 640px) {
-  .sectionBlock {
-    padding: 48px 0;
-  }
+  .safetyGrid,
   .platformDockGrid,
-  .pipelineRow,
-  .specPreviewGrid,
   .formRowSplit,
   .formRowPlatform,
   .footerGrid {

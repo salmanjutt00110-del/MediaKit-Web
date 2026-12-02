@@ -5,27 +5,30 @@ import Image from 'next/image';
 import Link from 'next/link';
 import {
   ArrowLeft,
-  Calendar,
+  Check,
   Cpu,
   Download,
   ExternalLink,
   HardDrive,
-  Layers,
   Loader2,
   Monitor,
+  Share2,
   ShieldCheck,
   X,
 } from 'lucide-react';
 import type { GameItem } from '@/lib/types';
+import { getGenreSlug, getPlatformSlug } from '@/lib/seo';
 import { sanitizeYoutubeEmbedUrl } from '@/lib/url-safety';
-import Tilt3DCard from './Tilt3DCard';
 
 export default function GameDetailClient({ initialGame }: { initialGame: GameItem }) {
   const [game, setGame] = useState<GameItem>(initialGame);
   const [downloading, setDownloading] = useState(false);
+  const [copied, setCopied] = useState(false);
   const [lightboxImg, setLightboxImg] = useState<string | null>(null);
 
   const trailerEmbed = sanitizeYoutubeEmbedUrl(game.trailerUrl);
+  const platformSlug = getPlatformSlug(game.platform);
+  const genreSlug = getGenreSlug(game.genre);
 
   const handleDownload = async (overrideUrl?: string) => {
     setDownloading(true);
@@ -50,6 +53,21 @@ export default function GameDetailClient({ initialGame }: { initialGame: GameIte
     }
   };
 
+  const handleShare = async () => {
+    const shareUrl = window.location.href;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title: game.title, text: game.tagline, url: shareUrl });
+      } else {
+        await navigator.clipboard.writeText(shareUrl);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      }
+    } catch {
+      // ignore cancel
+    }
+  };
+
   const reqEntries = [
     { label: 'Operating System', value: game.requirements?.os },
     { label: 'Processor', value: game.requirements?.processor },
@@ -59,256 +77,282 @@ export default function GameDetailClient({ initialGame }: { initialGame: GameIte
   ].filter((r) => Boolean(r.value));
 
   return (
-    <div style={{ padding: '36px 0 80px', position: 'relative', overflow: 'hidden' }}>
-      {/* Cinematic Blurred Game Cover Backdrop */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          top: 0,
-          left: 0,
-          right: 0,
-          height: '460px',
-          backgroundImage: `url(${game.coverImage})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          filter: 'blur(48px) saturate(1.25)',
-          opacity: 0.24,
-          transform: 'scale(1.1)',
-          maskImage: 'linear-gradient(180deg, rgba(0,0,0,0.9) 0%, transparent 100%)',
-          WebkitMaskImage: 'linear-gradient(180deg, rgba(0,0,0,0.9) 0%, transparent 100%)',
-          pointerEvents: 'none',
-          zIndex: 0,
-        }}
-      />
-      <div className="app-container" style={{ position: 'relative', zIndex: 1 }}>
-        <Link
-          href="/#vault"
+    <div style={{ padding: '28px 0 64px' }}>
+      <div className="app-container" style={{ maxWidth: '1080px' }}>
+        {/* Breadcrumb */}
+        <nav
+          aria-label="Breadcrumb"
           style={{
-            display: 'inline-flex',
+            display: 'flex',
             alignItems: 'center',
             gap: '8px',
-            color: 'var(--brand-blue-bright)',
-            textDecoration: 'none',
-            fontWeight: 700,
-            fontSize: '0.92rem',
+            flexWrap: 'wrap',
+            fontSize: '0.84rem',
+            color: 'var(--text-secondary)',
             marginBottom: '22px',
           }}
         >
-          <ArrowLeft size={17} />
-          <span>Back to Game Vault</span>
-        </Link>
-
-        {/* Top 3D Hero Showcase Card */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
-            gap: '30px',
-            padding: '28px',
-            borderRadius: '24px',
-            background: 'var(--bg-glass)',
-            border: '1px solid var(--border-card)',
-            backdropFilter: 'blur(18px)',
-            boxShadow: 'var(--shadow-lg)',
-          }}
-        >
-          <Tilt3DCard
-            intensity={7}
+          <Link
+            href="/"
             style={{
-              borderRadius: '16px',
-              overflow: 'hidden',
-              aspectRatio: '16 / 10',
-              background: '#050914',
-              border: '1px solid var(--border-light)',
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '6px',
+              color: 'var(--play-green)',
+              fontWeight: 700,
+              textDecoration: 'none',
             }}
           >
-            <Image
-              src={game.coverImage}
-              alt={`${game.title} cover art`}
-              fill
-              unoptimized
-              sizes="(max-width: 768px) 100vw, 600px"
-              style={{ objectFit: 'cover' }}
-            />
-          </Tilt3DCard>
+            <ArrowLeft size={15} />
+            <span>Store</span>
+          </Link>
+          <span>/</span>
+          <Link
+            href={`/platforms/${platformSlug}`}
+            style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontWeight: 600 }}
+          >
+            {game.platform}
+          </Link>
+          <span>/</span>
+          <Link
+            href={`/genres/${genreSlug}`}
+            style={{ color: 'var(--text-secondary)', textDecoration: 'none', fontWeight: 600 }}
+          >
+            {game.genre}
+          </Link>
+          <span>/</span>
+          <span style={{ color: 'var(--text-primary)', fontWeight: 700 }}>{game.title}</span>
+        </nav>
 
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
-            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
-              <span
-                style={{
-                  padding: '5px 12px',
-                  borderRadius: '999px',
-                  background: 'rgba(0, 140, 255, 0.22)',
-                  color: 'var(--brand-blue-bright)',
-                  fontFamily: 'var(--font-display)',
-                  fontSize: '0.78rem',
-                  fontWeight: 700,
-                  textTransform: 'uppercase',
-                }}
-              >
-                {game.platform}
-              </span>
-              <span
-                style={{
-                  padding: '5px 12px',
-                  borderRadius: '999px',
-                  background: 'rgba(255, 30, 66, 0.2)',
-                  color: '#ff6c85',
-                  fontFamily: 'var(--font-display)',
-                  fontSize: '0.78rem',
-                  fontWeight: 700,
-                  textTransform: 'uppercase',
-                }}
-              >
-                {game.genre}
-              </span>
-              <span
-                className="font-mono"
-                style={{
-                  padding: '5px 12px',
-                  borderRadius: '999px',
-                  background: 'var(--bg-subtle)',
-                  color: 'var(--text-secondary)',
-                  fontSize: '0.78rem',
-                }}
-              >
-                {game.version}
-              </span>
-            </div>
-
-            <h1
-              className="font-display"
-              style={{
-                fontSize: 'clamp(1.9rem, 3.8vw, 2.9rem)',
-                fontWeight: 800,
-                lineHeight: 1.08,
-              }}
-            >
-              {game.title}
-            </h1>
-
-            <p style={{ color: 'var(--text-secondary)', fontSize: '1.04rem', lineHeight: 1.6 }}>
-              {game.tagline}
-            </p>
-
+        {/* Play Store App Header Card */}
+        <div
+          style={{
+            background: 'var(--bg-surface)',
+            border: '1px solid var(--border-light)',
+            borderRadius: '20px',
+            padding: '28px',
+            boxShadow: 'var(--shadow-sm)',
+          }}
+        >
+          <div style={{ display: 'flex', gap: '22px', flexWrap: 'wrap', alignItems: 'center' }}>
             <div
               style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fit, minmax(140px, 1fr))',
-                gap: '10px',
-                padding: '14px',
-                borderRadius: '14px',
-                background: 'var(--bg-subtle)',
-                border: '1px solid var(--border-light)',
-                fontSize: '0.84rem',
+                position: 'relative',
+                width: '104px',
+                height: '104px',
+                borderRadius: '22px',
+                overflow: 'hidden',
+                border: '1px solid var(--border-card)',
+                boxShadow: 'var(--shadow-md)',
+                flexShrink: 0,
               }}
             >
-              <div>
-                <div style={{ color: 'var(--text-muted)', fontSize: '0.74rem' }}>DEVELOPER</div>
-                <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                  <Layers size={14} color="#00d4ff" />
-                  {game.developer}
-                </strong>
-              </div>
-              <div>
-                <div style={{ color: 'var(--text-muted)', fontSize: '0.74rem' }}>FILE SIZE</div>
-                <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                  <HardDrive size={14} color="#00d4ff" />
-                  {game.fileSize}
-                </strong>
-              </div>
-              <div>
-                <div style={{ color: 'var(--text-muted)', fontSize: '0.74rem' }}>RELEASE</div>
-                <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                  <Calendar size={14} color="#ff5c77" />
-                  {game.releaseYear}
-                </strong>
-              </div>
-              <div>
-                <div style={{ color: 'var(--text-muted)', fontSize: '0.74rem' }}>DOWNLOADS</div>
-                <strong style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-                  <Download size={14} color="#ff5c77" />
-                  {game.downloadsCount.toLocaleString()}
-                </strong>
-              </div>
+              <Image
+                src={game.coverImage}
+                alt={`${game.title} icon`}
+                fill
+                unoptimized
+                sizes="104px"
+                style={{ objectFit: 'cover' }}
+              />
             </div>
 
-            <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', marginTop: 'auto' }}>
-              <button
-                type="button"
-                onClick={() => handleDownload()}
-                disabled={downloading}
-                className="btn-gaming-primary"
+            <div style={{ flex: 1, minWidth: '240px' }}>
+              <h1
+                className="font-display"
+                style={{
+                  fontSize: 'clamp(1.7rem, 3.2vw, 2.45rem)',
+                  fontWeight: 800,
+                  lineHeight: 1.15,
+                  color: 'var(--text-primary)',
+                }}
               >
-                {downloading ? (
-                  <Loader2 size={18} className="animate-spin" />
-                ) : (
-                  <Download size={18} />
-                )}
+                {game.title}
+              </h1>
+              <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap', alignItems: 'center', marginTop: '6px' }}>
+                <span style={{ color: 'var(--play-green)', fontWeight: 700, fontSize: '0.92rem' }}>
+                  {game.developer}
+                </span>
+                <span style={{ color: 'var(--text-muted)' }}>·</span>
+                <Link
+                  href={`/genres/${genreSlug}`}
+                  style={{ color: 'var(--text-secondary)', fontSize: '0.88rem', textDecoration: 'none' }}
+                >
+                  {game.genre}
+                </Link>
+              </div>
+              <p style={{ color: 'var(--text-secondary)', fontSize: '0.94rem', marginTop: '8px' }}>
+                {game.tagline}
+              </p>
+            </div>
+          </div>
+
+          {/* Play Store Metric Bar */}
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
+              gap: '12px',
+              margin: '24px 0',
+              padding: '16px 0',
+              borderTop: '1px solid var(--border-light)',
+              borderBottom: '1px solid var(--border-light)',
+              textAlign: 'center',
+            }}
+          >
+            <div>
+              <div style={{ fontWeight: 800, fontSize: '1.05rem', color: 'var(--text-primary)' }}>
+                {game.downloadsCount.toLocaleString()}
+              </div>
+              <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>Downloads</div>
+            </div>
+            <div>
+              <div style={{ fontWeight: 800, fontSize: '1.05rem', color: 'var(--text-primary)' }}>
+                {game.fileSize}
+              </div>
+              <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>Package Size</div>
+            </div>
+            <div>
+              <div style={{ fontWeight: 800, fontSize: '1.05rem', color: 'var(--text-primary)' }}>
+                {game.version}
+              </div>
+              <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>Version</div>
+            </div>
+            <div>
+              <div style={{ fontWeight: 800, fontSize: '1.05rem', color: 'var(--text-primary)' }}>
+                {game.platform}
+              </div>
+              <div style={{ fontSize: '0.76rem', color: 'var(--text-muted)' }}>Platform</div>
+            </div>
+          </div>
+
+          {/* Primary Play Store Install & Share Actions */}
+          <div style={{ display: 'flex', gap: '12px', flexWrap: 'wrap', alignItems: 'center' }}>
+            <button
+              type="button"
+              onClick={() => handleDownload()}
+              disabled={downloading}
+              className="btn-play-install"
+              style={{ minWidth: '210px', padding: '12px 26px', fontSize: '0.98rem' }}
+            >
+              {downloading ? (
+                <Loader2 size={18} className="animate-spin" />
+              ) : (
+                <Download size={18} />
+              )}
+              <span>{downloading ? 'Preparing...' : `Download (${game.fileSize})`}</span>
+            </button>
+
+            {game.mirrors?.map((mirror, idx) => (
+              <button
+                key={`${mirror.label}-${idx}`}
+                type="button"
+                onClick={() => handleDownload(mirror.url)}
+                className="btn-gaming-ghost"
+              >
+                <ExternalLink size={15} />
                 <span>
-                  {downloading ? 'Preparing Download...' : `Download (${game.fileSize})`}
+                  {mirror.label}
+                  {mirror.fileSize ? ` (${mirror.fileSize})` : ''}
                 </span>
               </button>
+            ))}
 
-              {game.mirrors?.map((mirror, idx) => (
-                <button
-                  key={`${mirror.label}-${idx}`}
-                  type="button"
-                  onClick={() => handleDownload(mirror.url)}
-                  className="btn-gaming-ghost"
-                >
-                  <ExternalLink size={16} />
-                  <span>
-                    {mirror.label}
-                    {mirror.fileSize ? ` (${mirror.fileSize})` : ''}
-                  </span>
-                </button>
-              ))}
-            </div>
-
-            <div
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '8px',
-                color: 'var(--text-muted)',
-                fontSize: '0.82rem',
-              }}
+            <button
+              type="button"
+              onClick={handleShare}
+              className="btn-gaming-ghost"
+              style={{ marginLeft: 'auto' }}
             >
-              <ShieldCheck size={16} color="#00d4ff" />
-              <span>Direct verified release link — zero ad-redirect popups</span>
-            </div>
+              {copied ? <Check size={16} color="var(--play-green)" /> : <Share2 size={16} />}
+              <span>{copied ? 'Link Copied' : 'Share'}</span>
+            </button>
+          </div>
+
+          <div
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '7px',
+              marginTop: '14px',
+              color: 'var(--text-secondary)',
+              fontSize: '0.82rem',
+            }}
+          >
+            <ShieldCheck size={16} color="var(--play-green)" />
+            <span>Play Safe Verified · Direct download link with zero popup redirects</span>
           </div>
         </div>
 
-        {/* Description & System Specs */}
+        {/* Play Store Horizontal Media Strip (Cover + Screenshots) */}
+        <section style={{ marginTop: '28px' }}>
+          <h2 className="font-display" style={{ fontSize: '1.25rem', fontWeight: 800, marginBottom: '14px' }}>
+            Screenshots &amp; Preview
+          </h2>
+          <div
+            style={{
+              display: 'flex',
+              gap: '14px',
+              overflowX: 'auto',
+              paddingBottom: '8px',
+            }}
+          >
+            {[game.coverImage, ...(game.screenshots || [])].map((imgUrl, idx) => (
+              <button
+                key={`${imgUrl}-${idx}`}
+                type="button"
+                onClick={() => setLightboxImg(imgUrl)}
+                style={{
+                  position: 'relative',
+                  width: '320px',
+                  height: '180px',
+                  flexShrink: 0,
+                  borderRadius: '14px',
+                  overflow: 'hidden',
+                  border: '1px solid var(--border-card)',
+                  background: 'var(--bg-subtle)',
+                  padding: 0,
+                  cursor: 'pointer',
+                }}
+              >
+                <Image
+                  src={imgUrl}
+                  alt={`${game.title} screenshot ${idx + 1}`}
+                  fill
+                  unoptimized
+                  sizes="320px"
+                  style={{ objectFit: 'cover' }}
+                />
+              </button>
+            ))}
+          </div>
+        </section>
+
+        {/* About & System Compatibility */}
         <div
           style={{
             display: 'grid',
             gridTemplateColumns: reqEntries.length > 0 ? '1.35fr 0.85fr' : '1fr',
-            gap: '24px',
-            marginTop: '28px',
+            gap: '22px',
+            marginTop: '24px',
           }}
         >
           <section
             style={{
-              padding: '28px',
-              borderRadius: '20px',
+              padding: '24px',
+              borderRadius: '16px',
               background: 'var(--bg-surface)',
               border: '1px solid var(--border-light)',
+              boxShadow: 'var(--shadow-sm)',
             }}
           >
-            <h2
-              className="font-display"
-              style={{ fontSize: '1.35rem', fontWeight: 800, marginBottom: '12px' }}
-            >
-              About &amp; Installation Notes
+            <h2 className="font-display" style={{ fontSize: '1.22rem', fontWeight: 800, marginBottom: '12px' }}>
+              About this game
             </h2>
             <div
               style={{
                 color: 'var(--text-secondary)',
-                fontSize: '0.97rem',
+                fontSize: '0.94rem',
                 lineHeight: 1.75,
                 whiteSpace: 'pre-line',
               }}
@@ -316,104 +360,136 @@ export default function GameDetailClient({ initialGame }: { initialGame: GameIte
               {game.description}
             </div>
 
-            {game.tags.length > 0 && (
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '20px' }}>
-                {game.tags.map((tag) => (
-                  <span
-                    key={tag}
-                    style={{
-                      padding: '5px 12px',
-                      borderRadius: '999px',
-                      background: 'var(--bg-subtle)',
-                      border: '1px solid var(--border-light)',
-                      fontSize: '0.8rem',
-                      color: 'var(--text-secondary)',
-                    }}
-                  >
-                    #{tag}
-                  </span>
-                ))}
-              </div>
-            )}
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '18px' }}>
+              <Link
+                href={`/platforms/${platformSlug}`}
+                style={{
+                  padding: '5px 12px',
+                  borderRadius: '999px',
+                  background: 'var(--play-green-soft)',
+                  color: 'var(--play-green)',
+                  fontSize: '0.8rem',
+                  fontWeight: 700,
+                  textDecoration: 'none',
+                }}
+              >
+                {game.platform}
+              </Link>
+              <Link
+                href={`/genres/${genreSlug}`}
+                style={{
+                  padding: '5px 12px',
+                  borderRadius: '999px',
+                  background: 'var(--bg-subtle)',
+                  color: 'var(--text-primary)',
+                  fontSize: '0.8rem',
+                  fontWeight: 600,
+                  textDecoration: 'none',
+                }}
+              >
+                {game.genre}
+              </Link>
+              {game.tags.map((tag) => (
+                <span
+                  key={tag}
+                  style={{
+                    padding: '5px 12px',
+                    borderRadius: '999px',
+                    background: 'var(--bg-subtle)',
+                    color: 'var(--text-secondary)',
+                    fontSize: '0.8rem',
+                  }}
+                >
+                  #{tag}
+                </span>
+              ))}
+            </div>
           </section>
 
           {reqEntries.length > 0 && (
             <section
               style={{
-                padding: '28px',
-                borderRadius: '20px',
+                padding: '24px',
+                borderRadius: '16px',
                 background: 'var(--bg-surface)',
-                border: '1px solid var(--border-card)',
+                border: '1px solid var(--border-light)',
+                boxShadow: 'var(--shadow-sm)',
               }}
             >
               <h2
                 className="font-display"
                 style={{
-                  fontSize: '1.3rem',
+                  fontSize: '1.2rem',
                   fontWeight: 800,
-                  marginBottom: '16px',
+                  marginBottom: '14px',
                   display: 'flex',
                   alignItems: 'center',
                   gap: '8px',
                 }}
               >
-                <Cpu size={20} color="#00d4ff" />
-                <span>System Requirements</span>
+                <Cpu size={19} color="var(--play-green)" />
+                <span>Compatibility &amp; Specs</span>
               </h2>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
                 {reqEntries.map((item) => (
                   <div
                     key={item.label}
                     style={{
-                      padding: '12px 14px',
-                      borderRadius: '12px',
+                      padding: '10px 12px',
+                      borderRadius: '10px',
                       background: 'var(--bg-subtle)',
-                      border: '1px solid var(--border-light)',
                     }}
                   >
-                    <div
-                      style={{
-                        fontSize: '0.74rem',
-                        textTransform: 'uppercase',
-                        letterSpacing: '0.06em',
-                        color: 'var(--text-muted)',
-                      }}
-                    >
+                    <div style={{ fontSize: '0.74rem', color: 'var(--text-muted)', fontWeight: 600 }}>
                       {item.label}
                     </div>
-                    <div style={{ fontWeight: 600, fontSize: '0.92rem', marginTop: '2px' }}>
+                    <div style={{ fontWeight: 600, fontSize: '0.9rem', marginTop: '2px' }}>
                       {item.value}
                     </div>
                   </div>
                 ))}
+                <div
+                  style={{
+                    padding: '10px 12px',
+                    borderRadius: '10px',
+                    background: 'var(--bg-subtle)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '8px',
+                    fontSize: '0.84rem',
+                    color: 'var(--text-secondary)',
+                  }}
+                >
+                  <HardDrive size={15} color="var(--play-green)" />
+                  <span>Release Year: {game.releaseYear}</span>
+                </div>
               </div>
             </section>
           )}
         </div>
 
-        {/* Trailer */}
         {trailerEmbed && (
           <section style={{ marginTop: '28px' }}>
             <h2
               className="font-display"
               style={{
-                fontSize: '1.35rem',
+                fontSize: '1.22rem',
                 fontWeight: 800,
-                marginBottom: '14px',
+                marginBottom: '12px',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px',
               }}
             >
-              <Monitor size={20} color="#ff5c77" />
-              <span>Gameplay Trailer</span>
+              <Monitor size={19} color="var(--brand-red)" />
+              <span>Official Trailer</span>
             </h2>
             <div
               style={{
                 position: 'relative',
                 paddingBottom: '56.25%',
                 height: 0,
-                borderRadius: '20px',
+                borderRadius: '16px',
                 overflow: 'hidden',
                 border: '1px solid var(--border-card)',
               }}
@@ -423,60 +499,8 @@ export default function GameDetailClient({ initialGame }: { initialGame: GameIte
                 title={`${game.title} Trailer`}
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
-                style={{
-                  position: 'absolute',
-                  inset: 0,
-                  width: '100%',
-                  height: '100%',
-                  border: 0,
-                }}
+                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
               />
-            </div>
-          </section>
-        )}
-
-        {/* Screenshots */}
-        {game.screenshots.length > 0 && (
-          <section style={{ marginTop: '28px' }}>
-            <h2
-              className="font-display"
-              style={{ fontSize: '1.35rem', fontWeight: 800, marginBottom: '14px' }}
-            >
-              Screenshots ({game.screenshots.length})
-            </h2>
-            <div
-              style={{
-                display: 'grid',
-                gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))',
-                gap: '16px',
-              }}
-            >
-              {game.screenshots.map((shot, idx) => (
-                <button
-                  key={`${shot}-${idx}`}
-                  type="button"
-                  onClick={() => setLightboxImg(shot)}
-                  style={{
-                    position: 'relative',
-                    borderRadius: '14px',
-                    overflow: 'hidden',
-                    border: '1px solid var(--border-card)',
-                    background: '#050914',
-                    padding: 0,
-                    cursor: 'pointer',
-                    aspectRatio: '16 / 9',
-                  }}
-                >
-                  <Image
-                    src={shot}
-                    alt={`${game.title} screenshot ${idx + 1}`}
-                    fill
-                    unoptimized
-                    sizes="(max-width: 768px) 100vw, 400px"
-                    style={{ objectFit: 'cover' }}
-                  />
-                </button>
-              ))}
             </div>
           </section>
         )}
@@ -491,7 +515,7 @@ export default function GameDetailClient({ initialGame }: { initialGame: GameIte
             position: 'fixed',
             inset: 0,
             zIndex: 90,
-            background: 'rgba(3, 6, 13, 0.92)',
+            background: 'rgba(15, 23, 42, 0.9)',
             backdropFilter: 'blur(8px)',
             display: 'flex',
             alignItems: 'center',
@@ -507,11 +531,11 @@ export default function GameDetailClient({ initialGame }: { initialGame: GameIte
               position: 'absolute',
               top: '20px',
               right: '20px',
-              width: '44px',
-              height: '44px',
+              width: '42px',
+              height: '42px',
               borderRadius: '50%',
               border: '1px solid rgba(255,255,255,0.2)',
-              background: 'rgba(15,23,42,0.8)',
+              background: 'rgba(15,23,42,0.85)',
               color: '#fff',
               cursor: 'pointer',
               display: 'flex',
@@ -533,8 +557,7 @@ export default function GameDetailClient({ initialGame }: { initialGame: GameIte
               height: 'auto',
               maxWidth: '94vw',
               maxHeight: '88vh',
-              borderRadius: '14px',
-              border: '1px solid rgba(0, 198, 255, 0.4)',
+              borderRadius: '12px',
             }}
           />
         </div>

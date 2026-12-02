@@ -2,6 +2,7 @@ import { revalidatePath } from 'next/cache';
 import { NextResponse, type NextRequest } from 'next/server';
 import { isAdminAuthenticated } from '@/lib/auth';
 import { createGame, listGames } from '@/lib/games-store';
+import { getGenreSlug, getPlatformSlug } from '@/lib/seo';
 import type { GameCreateInput } from '@/lib/types';
 import { isSafeAssetUrl } from '@/lib/url-safety';
 
@@ -77,6 +78,8 @@ export async function POST(request: NextRequest) {
     });
 
     revalidatePath('/');
+    revalidatePath(`/platforms/${getPlatformSlug(created.platform)}`);
+    revalidatePath(`/genres/${getGenreSlug(created.genre)}`);
     revalidatePath('/sitemap.xml');
     return NextResponse.json({ game: created }, { status: 201 });
   } catch (err) {

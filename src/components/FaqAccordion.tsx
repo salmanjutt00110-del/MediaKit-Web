@@ -2,37 +2,15 @@
 
 import React, { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
+import { STORE_FAQS } from '@/lib/seo';
 import styles from './SectionShared.module.css';
-
-const FAQ_ITEMS = [
-  {
-    q: 'How do I download a game from MediaKit Gaming?',
-    a: 'Open any game card inside the Game Vault to inspect its screenshots, version, and hardware requirements, then hit Download. Direct CDN builds start immediately and mirror links open in a clean tab.',
-  },
-  {
-    q: 'How are new games uploaded to the vault?',
-    a: 'Use the Creator Upload Studio (/admin) to upload cover art, gameplay screenshots, direct build archives (up to 5 GB), or external mirrors along with system requirements.',
-  },
-  {
-    q: 'Are downloads free of popup ads and fake links?',
-    a: 'Yes. Every download button connects straight to the verified build or listed mirror without countdown traps or adware redirects.',
-  },
-  {
-    q: 'Which platforms are supported?',
-    a: 'The vault supports PC Windows, Android APK, macOS, Linux, Browser/WebGL, and custom Mods.',
-  },
-  {
-    q: 'Can I request a specific game title?',
-    a: 'Yes — submit the game title and platform in the Request Terminal beside this FAQ and it routes straight to the Studio Inbox.',
-  },
-];
 
 export default function FaqAccordion() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
 
   return (
     <div className={styles.faqList}>
-      {FAQ_ITEMS.map((item, idx) => {
+      {STORE_FAQS.map((item, idx) => {
         const isOpen = openIdx === idx;
         return (
           <div

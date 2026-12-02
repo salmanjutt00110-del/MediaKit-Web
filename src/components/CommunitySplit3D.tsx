@@ -9,19 +9,15 @@ export default function CommunitySplit3D() {
       <div className="app-container">
         <div className={styles.communitySplit}>
           <div>
-            <div className={styles.eyebrow}>{'// KNOWLEDGE BASE'}</div>
-            <h2 className={styles.heading} style={{ marginBottom: '18px' }}>
-              Quick FAQ
+            <h2 className={styles.heading} style={{ marginBottom: '14px' }}>
+              Frequently Asked Questions
             </h2>
             <FaqAccordion />
           </div>
 
           <div>
-            <div className={`${styles.eyebrow} ${styles.eyebrowRed}`}>
-              {'// REQUEST TERMINAL'}
-            </div>
-            <h2 className={styles.heading} style={{ marginBottom: '18px' }}>
-              Request a Title
+            <h2 className={styles.heading} style={{ marginBottom: '14px' }}>
+              Request a Game or APK
             </h2>
             <GameRequestForm />
           </div>

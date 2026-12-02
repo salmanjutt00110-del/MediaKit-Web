@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, Download, HardDrive, Loader2 } from 'lucide-react';
+import { Download, Loader2 } from 'lucide-react';
 import type { GameItem } from '@/lib/types';
 import Tilt3DCard from './Tilt3DCard';
 import styles from './GameCard3D.module.css';
@@ -40,62 +40,64 @@ export default function GameCard3D({ game, onDownloaded }: GameCard3DProps) {
   };
 
   return (
-    <Tilt3DCard intensity={7} className={styles.cardOuter}>
+    <Tilt3DCard intensity={6} className={styles.cardOuter}>
       <Link href={`/games/${game.slug}`} className={styles.coverWrap}>
         <Image
           src={game.coverImage}
-          alt={`${game.title} cover art`}
+          alt={`${game.title} screenshot`}
           fill
           unoptimized
           sizes="(max-width: 768px) 100vw, 400px"
           className={styles.coverImg}
         />
-        <div className={styles.coverOverlay} />
-        <div className={styles.topBadges}>
-          <span className={styles.platformBadge}>{game.platform}</span>
-          {game.featured && <span className={styles.featuredBadge}>Featured</span>}
-        </div>
-        <div className={styles.bottomMetaOverlay}>
-          <span>{game.version}</span>
-          <span>{game.downloadsCount.toLocaleString()} Downloads</span>
-        </div>
+        <span className={styles.platformPill}>{game.platform}</span>
+        {game.featured && <span className={styles.featuredPill}>Editor&apos;s Pick</span>}
       </Link>
 
       <div className={styles.body}>
-        <div className={styles.genreRow}>
-          <span>{game.genre}</span>
-          <span>{game.releaseYear}</span>
-        </div>
+        <div className={styles.appHeaderRow}>
+          <Link href={`/games/${game.slug}`} className={styles.appIconBox}>
+            <Image
+              src={game.coverImage}
+              alt={`${game.title} icon`}
+              fill
+              unoptimized
+              sizes="64px"
+              style={{ objectFit: 'cover' }}
+            />
+          </Link>
 
-        <Link href={`/games/${game.slug}`} className={styles.titleLink}>
-          <h3 className={styles.title}>{game.title}</h3>
-        </Link>
+          <div className={styles.appMetaCol}>
+            <Link href={`/games/${game.slug}`} className={styles.titleLink}>
+              <h3 className={styles.title}>{game.title}</h3>
+            </Link>
+            <div className={styles.subMeta}>
+              {game.developer} · {game.genre}
+            </div>
+          </div>
+        </div>
 
         <p className={styles.tagline}>{game.tagline}</p>
 
-        <div className={styles.specsLine}>
-          <span>{game.developer}</span>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px' }}>
-            <HardDrive size={13} />
-            {game.fileSize}
-          </span>
+        <div className={styles.statsBar}>
+          <span>{game.version} · {game.fileSize}</span>
+          <span>{game.downloadsCount.toLocaleString()} downloads</span>
         </div>
 
         <div className={styles.actions}>
           <Link href={`/games/${game.slug}`} className={styles.detailsBtn}>
-            <span>Inspect Specs</span>
-            <ArrowUpRight size={15} />
+            Details
           </Link>
           <button
             type="button"
             onClick={handleDownload}
             disabled={downloading}
-            className={styles.downloadBtn}
+            className={styles.installBtn}
           >
             {downloading ? (
-              <Loader2 size={15} className="animate-spin" />
+              <Loader2 size={14} className="animate-spin" />
             ) : (
-              <Download size={15} />
+              <Download size={14} />
             )}
             <span>{downloading ? 'Starting' : 'Download'}</span>
           </button>

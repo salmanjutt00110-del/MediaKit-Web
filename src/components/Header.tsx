@@ -3,16 +3,17 @@
 import React, { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { Menu, Moon, Search, Sun, UploadCloud, X } from 'lucide-react';
 import styles from './Header.module.css';
 
-const NAV_LINKS = [
-  { label: 'Discover', href: '/' },
-  { label: 'Game Vault', href: '/#vault' },
-  { label: 'Platforms', href: '/#platforms' },
-  { label: 'Requests', href: '/#requests' },
-  { label: 'About', href: '/about' },
+const STORE_TABS = [
+  { label: 'Games', href: '/' },
+  { label: 'Top Charts', href: '/#top-charts' },
+  { label: 'PC Games', href: '/platforms/pc-games' },
+  { label: 'Android APK', href: '/platforms/android-apk-games' },
+  { label: 'Mods', href: '/platforms/game-mods' },
+  { label: 'Categories', href: '/#categories' },
 ];
 
 function subscribeTheme(callback: () => void) {
@@ -24,17 +25,18 @@ function subscribeTheme(callback: () => void) {
   };
 }
 
-function getClientThemeSnapshot(): 'dark' | 'light' {
+function getClientThemeSnapshot(): 'light' | 'dark' {
   const saved = localStorage.getItem('mediakit-gaming-theme');
-  return saved === 'light' ? 'light' : 'dark';
+  return saved === 'dark' ? 'dark' : 'light';
 }
 
-function getServerThemeSnapshot(): 'dark' | 'light' {
-  return 'dark';
+function getServerThemeSnapshot(): 'light' | 'dark' {
+  return 'light';
 }
 
 export default function Header() {
   const router = useRouter();
+  const pathname = usePathname();
   const theme = useSyncExternalStore(
     subscribeTheme,
     getClientThemeSnapshot,
@@ -42,15 +44,13 @@ export default function Header() {
   );
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const focusVaultSearch = useCallback(() => {
-    const vault = document.getElementById('vault');
-    if (vault) {
-      vault.scrollIntoView({ behavior: 'smooth' });
-      setTimeout(() => {
-        document.getElementById('vault-search-input')?.focus();
-      }, 280);
+  const focusStoreSearch = useCallback(() => {
+    const searchEl = document.getElementById('vault-search-input');
+    if (searchEl) {
+      document.getElementById('store-catalog')?.scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => searchEl.focus(), 260);
     } else {
-      router.push('/#vault');
+      router.push('/#store-catalog');
     }
   }, [router]);
 
@@ -58,15 +58,15 @@ export default function Header() {
     const onKeyDown = (e: KeyboardEvent) => {
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
-        focusVaultSearch();
+        focusStoreSearch();
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [focusVaultSearch]);
+  }, [focusStoreSearch]);
 
   const toggleTheme = () => {
-    const next = theme === 'dark' ? 'light' : 'dark';
+    const next = theme === 'light' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', next);
     localStorage.setItem('mediakit-gaming-theme', next);
     window.dispatchEvent(new Event('mediakit-theme-change'));
@@ -75,63 +75,72 @@ export default function Header() {
   return (
     <header className={styles.headerWrapper}>
       <div className={`app-container ${styles.headerContainer}`}>
-        <Link href="/" className={styles.brandWrapper} aria-label="MediaKit Gaming Home">
-          <div className={styles.brandLogoBox}>
-            <Image
-              src="/logo.png"
-              alt="MediaKit Gaming Logo"
-              width={52}
-              height={40}
-              className={styles.brandLogo}
-              priority
-            />
-          </div>
-          <div className={styles.brandTextGroup}>
-            <span className={styles.brandName}>
-              MediaKit <span className={styles.brandNameRed}>Gaming</span>
-            </span>
-            <span className={styles.brandTagline}>Storefront &amp; Vault</span>
-          </div>
-        </Link>
+        <div className={styles.leftCluster}>
+          <Link href="/" className={styles.brandWrapper} aria-label="MediaKit Gaming Store">
+            <div className={styles.brandLogoBox}>
+              <Image
+                src="/logo.png"
+                alt="MediaKit Gaming Logo"
+                width={48}
+                height={38}
+                className={styles.brandLogo}
+                priority
+              />
+            </div>
+            <div className={styles.brandTextGroup}>
+              <span className={styles.brandName}>
+                MediaKit <span className={styles.brandNameRed}>Gaming</span>
+              </span>
+              <span className={styles.brandTagline}>Game Store &amp; Vault</span>
+            </div>
+          </Link>
 
-        <nav className={styles.navCenter} aria-label="Primary Navigation">
-          <ul className={styles.navLinks}>
-            {NAV_LINKS.map((item) => (
-              <li key={item.href}>
-                <Link href={item.href} className={styles.navLink}>
-                  {item.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+          <nav className={styles.navCenter} aria-label="Play Store Navigation">
+            <ul className={styles.navLinks}>
+              {STORE_TABS.map((item) => {
+                const isActive =
+                  item.href === '/'
+                    ? pathname === '/'
+                    : pathname.startsWith(item.href.split('#')[0]) && item.href.startsWith('/platforms');
+                return (
+                  <li key={item.href} className={styles.navItem}>
+                    <Link
+                      href={item.href}
+                      className={`${styles.navLink} ${isActive ? styles.navLinkActive : ''}`}
+                    >
+                      {item.label}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
+        </div>
 
         <div className={styles.actionsRight}>
           <button
             type="button"
-            onClick={focusVaultSearch}
-            className={styles.searchShortcutBtn}
-            title="Search Game Vault (Ctrl+K)"
+            onClick={focusStoreSearch}
+            className={styles.playSearchPill}
+            aria-label="Search games and apps"
           >
-            <Search size={14} />
-            <span>Search Vault</span>
-            <kbd className={styles.kbdTag}>Ctrl K</kbd>
+            <Search size={16} />
+            <span>Search games, APKs &amp; mods...</span>
           </button>
 
           <button
             type="button"
             onClick={toggleTheme}
             className={styles.iconBtn}
-            aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
-            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}
+            aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
+            title={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
           >
-            {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
+            {theme === 'light' ? <Moon size={17} /> : <Sun size={17} />}
           </button>
 
-          <Link href="/admin" className={styles.studioBtn} title="Creator Studio">
-            <span className={styles.studioDot} />
+          <Link href="/admin" className={styles.studioBtn} title="Creator Upload Studio">
             <UploadCloud size={15} />
-            <span>Studio</span>
+            <span>Upload Game</span>
           </Link>
 
           <button
@@ -141,14 +150,14 @@ export default function Header() {
             aria-label="Toggle Menu"
             aria-expanded={mobileOpen}
           >
-            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+            {mobileOpen ? <X size={19} /> : <Menu size={19} />}
           </button>
         </div>
       </div>
 
       {mobileOpen && (
         <div className={styles.mobileDrawer}>
-          {NAV_LINKS.map((item) => (
+          {STORE_TABS.map((item) => (
             <Link
               key={item.href}
               href={item.href}
@@ -162,8 +171,9 @@ export default function Header() {
             href="/admin"
             className={styles.mobileLink}
             style={{
-              borderColor: 'rgba(255, 31, 69, 0.45)',
-              color: '#ff5c77',
+              background: 'var(--play-green-soft)',
+              color: 'var(--play-green)',
+              borderColor: 'var(--play-green)',
             }}
             onClick={() => setMobileOpen(false)}
           >

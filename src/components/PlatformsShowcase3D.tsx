@@ -1,110 +1,53 @@
-'use client';
-
 import React from 'react';
-import { ArrowRight, Laptop, Monitor, Smartphone, Wrench } from 'lucide-react';
-import type { GamePlatform } from '@/lib/types';
+import Link from 'next/link';
+import { ChevronRight, Globe, Laptop, Monitor, Smartphone, Wrench } from 'lucide-react';
+import { GENRE_SEO_MAP, PLATFORM_SEO_MAP } from '@/lib/seo';
 import Tilt3DCard from './Tilt3DCard';
 import styles from './SectionShared.module.css';
 
-const PLATFORM_TILES: Array<{
-  platform: GamePlatform;
-  tag: string;
-  title: string;
-  desc: string;
-  icon: React.ReactNode;
-  red?: boolean;
-}> = [
-  {
-    platform: 'PC',
-    tag: 'WIN x64 / DX12',
-    title: 'PC Windows',
-    desc: 'Full installers, compressed archives & portable PC builds.',
-    icon: <Monitor size={20} />,
-  },
-  {
-    platform: 'Android',
-    tag: 'APK / OBB',
-    title: 'Android Mobile',
-    desc: 'Direct signed Android APKs and data packages.',
-    icon: <Smartphone size={20} />,
-    red: true,
-  },
-  {
-    platform: 'macOS',
-    tag: 'ARM64 / LINUX',
-    title: 'macOS & Linux',
-    desc: 'Apple Silicon DMG bundles and native Linux releases.',
-    icon: <Laptop size={20} />,
-  },
-  {
-    platform: 'Mods',
-    tag: 'HTML5 / MODS',
-    title: 'WebGL & Mods',
-    desc: 'Browser games, texture packs, and community add-ons.',
-    icon: <Wrench size={20} />,
-    red: true,
-  },
-];
+const PLATFORM_ICONS: Record<string, React.ReactNode> = {
+  PC: <Monitor size={20} />,
+  Android: <Smartphone size={20} />,
+  macOS: <Laptop size={20} />,
+  Linux: <Laptop size={20} />,
+  Web: <Globe size={20} />,
+  Mods: <Wrench size={20} />,
+};
 
 export default function PlatformsShowcase3D() {
-  const selectPlatform = (platform: GamePlatform) => {
-    window.dispatchEvent(
-      new CustomEvent('mediakit:filter-platform', { detail: { platform } })
-    );
-    document.getElementById('vault')?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
-    <section id="platforms" className={`${styles.sectionBlock} reveal-3d`}>
+    <section id="categories" className={`${styles.sectionBlock} reveal-3d`}>
       <div className="app-container">
-        <div className={styles.splitHeader}>
+        <div className={styles.shelfHeader}>
           <div>
-            <div className={styles.eyebrow}>{'// HARDWARE TARGETS'}</div>
-            <h2 className={styles.heading}>Platform Hubs</h2>
+            <h2 className={styles.heading}>Browse by Category</h2>
+            <p className={styles.subheading}>
+              Dedicated Play Store hubs by genre and device platform.
+            </p>
           </div>
-          <p className={styles.subheading}>
-            Jump straight to builds compiled for your hardware.
-          </p>
         </div>
 
-        <div className={styles.platformDockGrid}>
-          {PLATFORM_TILES.map((tile) => (
-            <Tilt3DCard key={tile.platform} intensity={7}>
-              <button
-                type="button"
-                onClick={() => selectPlatform(tile.platform)}
-                className={`${styles.platformTile} ${
-                  tile.red ? styles.platformTileRed : ''
-                }`}
-              >
-                <div className={styles.tileHeader}>
-                  <div
-                    className={`${styles.tileIcon} ${
-                      tile.red ? styles.tileIconRed : ''
-                    }`}
-                  >
-                    {tile.icon}
+        <div className={styles.categoryGrid}>
+          {GENRE_SEO_MAP.map((g) => (
+            <Link key={g.slug} href={`/genres/${g.slug}`} className={styles.categoryTile}>
+              <span>{g.genre}</span>
+              <ChevronRight size={16} color="var(--text-muted)" />
+            </Link>
+          ))}
+        </div>
+
+        <div id="platforms" className={styles.platformDockGrid}>
+          {PLATFORM_SEO_MAP.map((p) => (
+            <Tilt3DCard key={p.slug} intensity={5}>
+              <Link href={`/platforms/${p.slug}`} className={styles.platformTile}>
+                <div className={styles.tileIcon}>{PLATFORM_ICONS[p.platform]}</div>
+                <div>
+                  <div style={{ fontWeight: 700, fontSize: '0.96rem' }}>{p.name}</div>
+                  <div style={{ fontSize: '0.78rem', color: 'var(--text-secondary)', marginTop: '2px' }}>
+                    Explore {p.platform} releases →
                   </div>
-                  <span className={styles.tileTag}>{tile.tag}</span>
                 </div>
-                <div className={styles.tileTitle}>{tile.title}</div>
-                <p className={styles.tileDesc}>{tile.desc}</p>
-                <div
-                  className="font-mono"
-                  style={{
-                    marginTop: 'auto',
-                    fontSize: '0.74rem',
-                    fontWeight: 700,
-                    color: tile.red ? '#ff5c77' : '#38bdf8',
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: '6px',
-                  }}
-                >
-                  <span>FILTER {tile.platform.toUpperCase()}</span>
-                  <ArrowRight size={14} />
-                </div>
-              </button>
+              </Link>
             </Tilt3DCard>
           ))}
         </div>

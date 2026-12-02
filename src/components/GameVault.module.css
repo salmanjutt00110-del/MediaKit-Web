@@ -1,42 +1,38 @@
-.vaultSection {
-  padding: 64px 0;
-  position: relative;
+.catalogSection {
+  padding: 28px 0 42px;
 }
 
-.vaultTopBar {
+.shelfHeader {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 24px;
+  gap: 12px;
+  margin-bottom: 18px;
 }
 
-.sectionEyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--brand-red);
-  margin-bottom: 6px;
-}
-
-.sectionTitle {
+.shelfTitle {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3.2vw, 2.45rem);
+  font-size: clamp(1.35rem, 2.3vw, 1.75rem);
   font-weight: 800;
-  line-height: 1.08;
-  text-transform: uppercase;
   color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
 }
 
-.controlsPanel {
+.shelfSub {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.controlsBar {
   background: var(--bg-surface);
   border: 1px solid var(--border-light);
   border-radius: var(--radius-md);
   padding: 14px 16px;
-  margin-bottom: 26px;
+  margin-bottom: 24px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -58,33 +54,34 @@
 
 .searchIcon {
   position: absolute;
-  left: 13px;
+  left: 14px;
   color: var(--text-muted);
   pointer-events: none;
 }
 
 .searchInput {
   width: 100%;
-  padding: 10px 14px 10px 38px;
-  border-radius: var(--radius-xs);
-  border: 1px solid var(--border-light);
-  background: var(--bg-surface-elevated);
+  padding: 10px 14px 10px 40px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-card);
+  background: var(--bg-subtle);
   color: var(--text-primary);
   font-size: 0.9rem;
   font-family: var(--font-sans);
-  transition: border-color 0.2s ease;
+  transition: border-color 0.18s ease, background 0.18s ease;
 }
 
 .searchInput:focus {
   outline: none;
-  border-color: var(--border-blue);
+  background: var(--bg-surface);
+  border-color: var(--play-green);
 }
 
 .selectInput {
-  padding: 10px 12px;
-  border-radius: var(--radius-xs);
-  border: 1px solid var(--border-light);
-  background: var(--bg-surface-elevated);
+  padding: 10px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-card);
+  background: var(--bg-surface);
   color: var(--text-primary);
   font-size: 0.86rem;
   font-weight: 600;
@@ -94,152 +91,176 @@
 .platformTabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 8px;
 }
 
 .platformTab {
-  padding: 7px 14px;
-  border-radius: var(--radius-xs);
-  border: 1px solid var(--border-light);
-  background: var(--bg-subtle);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-card);
+  background: var(--bg-surface);
   color: var(--text-secondary);
-  font-family: var(--font-display);
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: 0.82rem;
+  font-weight: 600;
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: all 0.16s ease;
 }
 
 .platformTab:hover {
-  border-color: var(--border-blue);
-  color: var(--text-primary);
+  border-color: var(--play-green);
+  color: var(--play-green);
 }
 
 .platformTabActive {
-  background: var(--brand-blue-gradient);
-  border-color: rgba(56, 189, 248, 0.5);
+  background: var(--play-green);
+  border-color: var(--play-green);
   color: #ffffff;
-  box-shadow: 0 4px 14px rgba(0, 136, 255, 0.28);
 }
 
-/* Featured Spotlight Banner when featured game exists */
+/* Featured App Store Card */
 .spotlightBanner {
-  position: relative;
   border-radius: var(--radius-lg);
   overflow: hidden;
-  border: 1px solid var(--border-card);
+  border: 1px solid var(--border-light);
   background: var(--bg-surface);
   display: grid;
-  grid-template-columns: 1.25fr 0.95fr;
-  margin-bottom: 28px;
-  box-shadow: var(--shadow-lg);
+  grid-template-columns: 1.2fr 0.95fr;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow-md);
 }
 
 .spotlightMedia {
   position: relative;
-  min-height: 310px;
-  background: #04060c;
+  min-height: 290px;
+  background: var(--bg-subtle);
 }
 
 .spotlightBody {
-  padding: 28px;
+  padding: 26px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 14px;
+  gap: 12px;
 }
 
 .gamesGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 18px;
 }
 
-/* AAA Empty Standby Vault Chamber */
-.emptyVault {
-  position: relative;
+/* Play Store Empty Catalog Shelf */
+.emptyStoreCard {
   border-radius: var(--radius-lg);
-  background: linear-gradient(145deg, rgba(12, 18, 34, 0.94), rgba(6, 9, 17, 0.98));
+  background: var(--bg-surface);
   border: 1px solid var(--border-card);
-  padding: 46px 32px;
-  overflow: hidden;
+  padding: 32px;
   display: grid;
   grid-template-columns: auto 1fr auto;
-  gap: 28px;
+  gap: 24px;
   align-items: center;
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-sm);
 }
 
-[data-theme='light'] .emptyVault {
-  background: linear-gradient(145deg, #ffffff, #eef3fb);
-}
-
-.emptyVault::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 15% 50%, rgba(0, 136, 255, 0.14), transparent 45%),
-    radial-gradient(circle at 85% 50%, rgba(255, 31, 69, 0.1), transparent 45%);
-  pointer-events: none;
-}
-
-.emptyEmblemBox {
-  position: relative;
-  z-index: 2;
-  width: 92px;
-  height: 92px;
-  border-radius: var(--radius-md);
-  background: rgba(8, 13, 26, 0.85);
-  border: 1px solid var(--border-blue);
+.emptyIcon {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  background: var(--play-green-soft);
+  color: var(--play-green);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: var(--glow-blue);
 }
 
-.emptyTitle {
-  font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
-  font-weight: 800;
-  text-transform: uppercase;
-  color: var(--text-primary);
-  margin-bottom: 6px;
+/* Play Store Top Charts Section */
+.topChartsSection {
+  padding: 36px 0 42px;
+  border-top: 1px solid var(--border-light);
 }
 
-.emptyDesc {
-  color: var(--text-secondary);
-  font-size: 0.95rem;
-  line-height: 1.6;
-  max-width: 600px;
+.chartsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
 }
 
-.emptyActions {
-  position: relative;
-  z-index: 2;
+.chartItemCard {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-light);
+  text-decoration: none;
+  color: var(--text-primary);
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
 }
 
-@media (max-width: 920px) {
-  .spotlightBanner {
+.chartItemCard:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-card);
+  box-shadow: var(--shadow-md);
+}
+
+.chartRank {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-secondary);
+  width: 24px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.chartIcon {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-light);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chartMeta {
+  min-width: 0;
+  flex: 1;
+}
+
+.chartTitle {
+  font-weight: 700;
+  font-size: 0.96rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chartSub {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+@media (max-width: 980px) {
+  .spotlightBanner,
+  .chartsGrid {
     grid-template-columns: 1fr;
   }
-  .emptyVault {
+  .emptyStoreCard {
     grid-template-columns: 1fr;
     text-align: center;
     justify-items: center;
-    padding: 36px 20px;
-  }
-  .emptyActions {
-    justify-content: center;
   }
 }
 
-@media (max-width: 780px) {
+@media (max-width: 760px) {
   .topControls {
     grid-template-columns: 1fr;
   }

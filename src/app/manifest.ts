@@ -2,14 +2,14 @@ import { MetadataRoute } from 'next';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'MediaKit Gaming — Next-Gen Game Vault',
+    name: 'MediaKit Gaming — Game Store & APK Vault',
     short_name: 'MediaKit Gaming',
     description:
-      'Discover, inspect, and download verified PC, Android, macOS, Linux, and indie games directly on MediaKit Gaming.',
+      'Discover and download verified PC Windows games, Android APKs, macOS, Linux, and mods on MediaKit Gaming.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#050914',
-    theme_color: '#050914',
+    background_color: '#ffffff',
+    theme_color: '#01875f',
     icons: [
       {
         src: '/favicon.png',

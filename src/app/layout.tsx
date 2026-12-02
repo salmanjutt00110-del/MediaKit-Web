@@ -1,63 +1,67 @@
 import type { Metadata, Viewport } from 'next';
 import { Oxanium, Plus_Jakarta_Sans, JetBrains_Mono } from 'next/font/google';
+import { SITE_NAME, SITE_URL, buildWebsiteOrganizationSchema } from '@/lib/seo';
 import './globals.css';
 
 const oxanium = Oxanium({
   subsets: ['latin'],
-  weight: ['500', '600', '700', '800'],
   variable: '--font-oxanium',
   display: 'swap',
 });
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700', '800'],
   variable: '--font-plus-jakarta',
   display: 'swap',
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
-  weight: ['500', '700'],
   variable: '--font-jetbrains-mono',
   display: 'swap',
 });
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: '(prefers-color-scheme: dark)', color: '#050914' },
-    { media: '(prefers-color-scheme: light)', color: '#f3f6fc' },
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#11141c' },
   ],
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
 };
 
-const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://mediakit.website';
-
 export const metadata: Metadata = {
-  metadataBase: new URL(baseUrl),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: 'MediaKit Gaming — Next-Gen Game Vault & Direct Downloads',
+    default: 'MediaKit Gaming — Play Store for PC Games, Android APKs & Mods',
     template: '%s | MediaKit Gaming',
   },
   description:
-    'Discover, inspect, and download verified PC, Android, macOS, Linux, and indie games directly on MediaKit Gaming. Built with 3D previews, clean system specs, and fast direct downloads.',
+    'Discover and download curated PC Windows games, Android APKs, macOS, Linux, WebGL titles, and community mods on MediaKit Gaming. Verified specs, screenshots, and fast direct downloads.',
   keywords: [
     'MediaKit Gaming',
-    'game downloads',
-    'PC games download',
+    'game store',
+    'free PC games download',
     'Android APK games',
-    'indie game vault',
+    'indie game store',
     'direct game downloads',
-    'game launcher portal',
+    'game mods download',
+    'PC game vault',
   ],
-  authors: [{ name: 'MediaKit Gaming', url: baseUrl }],
-  creator: 'MediaKit Gaming',
-  publisher: 'MediaKit Gaming',
-  applicationName: 'MediaKit Gaming',
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  applicationName: SITE_NAME,
   alternates: {
-    canonical: `${baseUrl}/`,
+    canonical: `${SITE_URL}/`,
+    languages: {
+      en: `${SITE_URL}/`,
+      'x-default': `${SITE_URL}/`,
+    },
+  },
+  verification: {
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
   },
   icons: {
     icon: [
@@ -70,59 +74,38 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: `${baseUrl}/`,
-    siteName: 'MediaKit Gaming',
-    title: 'MediaKit Gaming — Next-Gen Game Vault & Direct Downloads',
+    url: `${SITE_URL}/`,
+    siteName: SITE_NAME,
+    title: 'MediaKit Gaming — Play Store for PC Games, Android APKs & Mods',
     description:
-      'Discover, inspect, and download verified PC, Android, macOS, Linux, and indie games directly on MediaKit Gaming.',
+      'Discover and download verified PC, Android APK, macOS, Linux, and indie games with full system specs and fast direct downloads.',
     images: [
       {
-        url: `${baseUrl}/og-image.png`,
+        url: `${SITE_URL}/og-image.png`,
         width: 1200,
         height: 630,
-        alt: 'MediaKit Gaming Shield Logo',
+        alt: 'MediaKit Gaming Storefront Logo',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'MediaKit Gaming — Next-Gen Game Vault & Direct Downloads',
+    title: 'MediaKit Gaming — Play Store for PC Games, Android APKs & Mods',
     description:
-      'Discover, inspect, and download verified PC, Android, macOS, and indie games on MediaKit Gaming.',
-    images: [`${baseUrl}/og-image.png`],
+      'Curated PC, Android APK, macOS, Linux & Mod releases with verified specs and direct downloads.',
+    images: [`${SITE_URL}/og-image.png`],
   },
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   },
-};
-
-const siteSchema = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'WebSite',
-      '@id': `${baseUrl}/#website`,
-      url: `${baseUrl}/`,
-      name: 'MediaKit Gaming',
-      description: 'Next-Gen Game Vault & Direct Downloads for PC, Android, macOS, Linux, and Web.',
-      potentialAction: {
-        '@type': 'SearchAction',
-        target: {
-          '@type': 'EntryPoint',
-          urlTemplate: `${baseUrl}/?q={search_term_string}#vault`,
-        },
-        'query-input': 'required name=search_term_string',
-      },
-    },
-    {
-      '@type': 'Organization',
-      '@id': `${baseUrl}/#organization`,
-      name: 'MediaKit Gaming',
-      url: `${baseUrl}/`,
-      logo: `${baseUrl}/logo.png`,
-    },
-  ],
 };
 
 export default function RootLayout({
@@ -130,10 +113,12 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const rootSchema = buildWebsiteOrganizationSchema();
+
   return (
     <html
       lang="en"
-      data-theme="dark"
+      data-theme="light"
       className={`${oxanium.variable} ${plusJakartaSans.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
@@ -142,7 +127,7 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/favicon.png" />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(rootSchema) }}
         />
         <script
           dangerouslySetInnerHTML={{
@@ -150,7 +135,7 @@ export default function RootLayout({
               (function() {
                 try {
                   var saved = localStorage.getItem('mediakit-gaming-theme');
-                  var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+                  var theme = (saved === 'dark' || saved === 'light') ? saved : 'light';
                   document.documentElement.setAttribute('data-theme', theme);
                 } catch (e) {}
               })();
@@ -158,9 +143,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body>
-        {children}
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
