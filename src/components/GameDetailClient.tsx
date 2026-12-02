@@ -20,6 +20,93 @@ import type { GameItem } from '@/lib/types';
 import { getGenreSlug, getPlatformSlug } from '@/lib/seo';
 import { sanitizeYoutubeEmbedUrl } from '@/lib/url-safety';
 
+function renderInlineMarkdown(line: string): React.ReactNode[] {
+  const parts = line.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return (
+        <strong key={idx} style={{ color: 'var(--text-primary)', fontWeight: 700 }}>
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return part;
+  });
+}
+
+function FormattedDescription({ text }: { text: string }) {
+  const lines = text.replace(/\r\n/g, '\n').split('\n');
+  const nodes: React.ReactNode[] = [];
+  let listItems: string[] = [];
+
+  const flushList = (keyPrefix: string) => {
+    if (listItems.length === 0) return;
+    nodes.push(
+      <ul
+        key={`ul-${keyPrefix}`}
+        style={{
+          margin: '6px 0 12px',
+          paddingLeft: '20px',
+          display: 'flex',
+          flexDirection: 'column',
+          gap: '5px',
+        }}
+      >
+        {listItems.map((item, idx) => (
+          <li key={idx}>{renderInlineMarkdown(item)}</li>
+        ))}
+      </ul>
+    );
+    listItems = [];
+  };
+
+  lines.forEach((rawLine, index) => {
+    const line = rawLine.trim();
+    if (!line) {
+      flushList(String(index));
+      return;
+    }
+
+    const headingMatch = line.match(/^(#{1,4})\s+(.+)$/);
+    if (headingMatch) {
+      flushList(String(index));
+      const level = headingMatch[1].length;
+      nodes.push(
+        <h3
+          key={`h-${index}`}
+          className="font-display"
+          style={{
+            color: 'var(--text-primary)',
+            fontSize: level <= 2 ? '1.08rem' : '0.98rem',
+            fontWeight: 700,
+            marginTop: index === 0 ? '0px' : '16px',
+            marginBottom: '6px',
+          }}
+        >
+          {renderInlineMarkdown(headingMatch[2])}
+        </h3>
+      );
+      return;
+    }
+
+    const bulletMatch = line.match(/^(?:[-*•]|\d+\.)\s+(.+)$/);
+    if (bulletMatch) {
+      listItems.push(bulletMatch[1]);
+      return;
+    }
+
+    flushList(String(index));
+    nodes.push(
+      <p key={`p-${index}`} style={{ margin: '0 0 10px' }}>
+        {renderInlineMarkdown(line)}
+      </p>
+    );
+  });
+
+  flushList('end');
+  return <>{nodes}</>;
+}
+
 export default function GameDetailClient({ initialGame }: { initialGame: GameItem }) {
   const [game, setGame] = useState<GameItem>(initialGame);
   const [downloading, setDownloading] = useState(false);
@@ -353,11 +440,10 @@ export default function GameDetailClient({ initialGame }: { initialGame: GameIte
               style={{
                 color: 'var(--text-secondary)',
                 fontSize: '0.94rem',
-                lineHeight: 1.75,
-                whiteSpace: 'pre-line',
+                lineHeight: 1.72,
               }}
             >
-              {game.description}
+              <FormattedDescription text={game.description} />
             </div>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '18px' }}>

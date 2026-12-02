@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const canonical = `${SITE_URL}/genres/${meta.slug}`;
   return {
-    title: meta.title,
+    title: { absolute: meta.title },
     description: meta.description,
     alternates: { canonical },
     openGraph: {
