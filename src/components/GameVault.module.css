@@ -111,7 +111,8 @@
   color: var(--play-green);
 }
 
-.platformTabActive {
+.platformTabActive,
+.platformTabActive:hover {
   background: var(--play-green);
   border-color: var(--play-green);
   color: #ffffff;

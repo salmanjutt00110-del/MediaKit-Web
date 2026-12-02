@@ -82,7 +82,7 @@ export default function PlayStoreHero({
               <ShieldCheck size={14} color="#34d399" />
               <span>
                 {totalGames > 0
-                  ? `Official Store · ${totalGames} Titles · ${totalDownloads.toLocaleString()} Downloads`
+                  ? `Official Store · ${totalGames} ${totalGames === 1 ? 'Title' : 'Titles'} · ${totalDownloads.toLocaleString()} ${totalDownloads === 1 ? 'Download' : 'Downloads'}`
                   : 'MediaKit Gaming · Official Game & APK Store'}
               </span>
             </div>

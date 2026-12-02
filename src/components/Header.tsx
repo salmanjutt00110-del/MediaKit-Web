@@ -125,7 +125,7 @@ export default function Header() {
             aria-label="Search games and apps"
           >
             <Search size={16} />
-            <span>Search games, APKs &amp; mods...</span>
+            <span>Search games &amp; APKs...</span>
           </button>
 
           <button
